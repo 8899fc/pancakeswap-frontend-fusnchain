@@ -61,7 +61,7 @@ const PopPrice: React.FC<React.PropsWithChildren<Props>> = ({
       href={`/swap?outputCurrency=${wfusnAddress}`}
       target="_blank"
     >
-      <PopLogo src="/images/tokens/wpop.png?v=2" alt="WFUSN" />
+      <PopLogo src="/images/chains/8379.png?v=1" alt="WFUSN" />
       <Text color={color} bold>{`$${price.toFixed(4)}`}</Text>
     </PriceLink>
   ) : showSkeleton ? (

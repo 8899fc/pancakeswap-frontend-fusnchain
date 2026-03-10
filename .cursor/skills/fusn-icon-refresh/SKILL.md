@@ -1,100 +1,77 @@
 ---
 name: fusn-icon-refresh
-description: Updates FUSN branding assets and token icons in the frontend, including header logos, header price icon, WFUSN icon sources, and cache-busting for immutable static assets. Use when the user asks to replace logo/icon images or when image changes do not appear due to browser caching.
+description: Update FUSN logos/icons in apps/web, including header logo, WFUSN icon in SelectToken, top price icon, and cache-busting for immutable image caching.
 ---
 
 # FUSN Icon Refresh
 
 ## Purpose
 
-Apply a consistent workflow for replacing visual assets in this repo:
-- Header logos in `apps/web/public`
-- Header price icon in menu price widget
-- Token icons used in SelectToken and token rows
-- Cache-busting changes when `immutable` caching blocks updates
+Use this skill when users ask to replace icons/logos or when icon changes do not appear due to browser cache.
 
-## Default Workflow
+## Source of Truth (Current Convention)
 
-1. Identify which icon type is requested:
-   - Header logo
-   - Header price icon
-   - Token icon (WFUSN/USDT/etc.)
-   - Chain icon
-   - Favicon/manifest icon
-2. Update file references and/or replace static image files.
-3. If icon remains old, apply cache-busting.
-4. Verify with a quick search and lint check.
+- WFUSN/WPOP should use the same icon as FUSN chain icon.
+- Unified icon path: `/images/chains/8379.png?v=1`
 
-## File Map
+## Key Files
+
+### Chain Icon (FUSN)
+
+- `apps/web/public/images/chains/8379.png`
+- Used by chain-native icon rendering and by WFUSN/WPOP unified icon rule.
 
 ### Header Logos
 
-- Mobile logo: `apps/web/public/logo.png`
-- Desktop dark theme: `apps/web/public/logoWIthText.png`
-- Desktop light theme: `apps/web/public/logoWIthTextBlack.png`
-- Config path: `apps/web/src/config/logo.ts`
+- `apps/web/public/logo.png` (mobile)
+- `apps/web/public/logoWIthText.png` (desktop dark theme)
+- `apps/web/public/logoWIthTextBlack.png` (desktop light theme)
+- `apps/web/src/config/logo.ts` (`customLogoPaths` if filenames change)
 
-If keeping same filename, replace the image file only.  
-If renaming files, update `customLogoPaths` in `apps/web/src/config/logo.ts`.
+### Browser Tab Icon (Favicon)
 
-### WFUSN in SelectToken
+- `apps/web/public/favicon.ico`
+- `apps/web/src/pages/_document.tsx` (`<link rel="shortcut icon" href="/favicon.ico" />`)
+- `apps/web/public/manifest.json` (icons entry includes `favicon.ico`)
 
-Primary sources:
+Rule: replacing only `favicon.ico` is enough when path is unchanged; if still old, clear browser cache or hard refresh.
+
+### Favicon Scope Difference (Important)
+
+- `apps/web`: uses local favicon path (`/favicon.ico`).
+- `apps/aptos`: may use remote favicon URL in `apps/aptos/pages/_document.tsx`.
+
+Rule:
+- For `apps/web`, replace `apps/web/public/favicon.ico`.
+- For `apps/aptos`, first verify `_document.tsx` favicon href:
+  - If remote URL, update href to local `/favicon.ico` before replacing local file.
+
+### WFUSN Icon in SelectToken
+
 - `apps/web/src/config/constants/tokenLists/fusn-default.tokenlist.json`
+- `apps/web/src/config/constants/tokenLists/pancake-default.tokenlist.json`
 - `apps/web/src/utils/getTokenLogoURL.ts`
 
-Current WFUSN token:
-- Address: `0x39Da1EdC75798EAB229B7D92593E0a6684645A70`
-
-Preferred update rule:
-- Keep `logoURI` and fallback mapping aligned to the same icon filename/base path.
+Rule: token list `logoURI` and `getTokenLogoURL` fallback must point to the same icon path.
 
 ### Header Price Icon (Top Menu)
 
-Primary source:
 - `apps/web/src/components/PopPrice/PopPrice.tsx`
-
-Current implementation rule:
-- Price icon is rendered by `PopLogo`.
-- Prefer image source over hardcoded text badge for branding consistency.
-
-Preferred path:
-- `/images/tokens/wpop.png`
-
-If user reports old icon after replacement:
-- Append version query (e.g. `/images/tokens/wpop.png?v=2`) in the `src` attribute.
-
-### Token Image Directory
-
-- Local token assets: `apps/web/public/images/tokens/`
-- Chain assets: `apps/web/public/images/chains/`
+Rule: `PopLogo` should use the same FUSN icon path as WFUSN.
 
 ## Cache-Busting Rule (Important)
 
-This project sets long-lived cache headers in `apps/web/next.config.mjs` for `/images/*`.
-When replacing an existing file with the same name, browser may keep old image.
+`apps/web/next.config.mjs` sets long-lived `immutable` cache for `/images/*`.
+If users still see old icon:
+1. Rename file and update all references (preferred), or
+2. Add/update query version in URL (e.g. `?v=1` -> `?v=2`).
 
-Use one of these approaches:
-
-1. Rename icon file (recommended), then update all references.
-2. Add a version query suffix to URL (e.g. `?v=2`) in:
-   - token list `logoURI`
-   - `getTokenLogoURL` return path for mapped tokens
-
-For WFUSN specifically, update both:
-- `apps/web/src/config/constants/tokenLists/fusn-default.tokenlist.json`
-- `apps/web/src/utils/getTokenLogoURL.ts`
+Note: `favicon.ico` may also be cached aggressively by browsers even without query params.
+If favicon does not update, hard refresh and clear site data/cache.
 
 ## Validation Checklist
 
-- Search old icon paths and ensure no stale references remain.
-- Search new icon path and confirm expected files reference it.
-- Run lint diagnostics for edited files.
-- If user still sees old icon, tell them to hard refresh and reopen token modal.
-
-## Response Template
-
-When done, report:
-- Which files were changed
-- Whether cache-busting was applied
-- What the user should refresh/restart
+- Search old path and ensure no stale references remain.
+- Search new path and confirm expected references.
+- Run lints for edited files.
+- Tell user to hard refresh (`Cmd+Shift+R`) and reopen token modal if needed.

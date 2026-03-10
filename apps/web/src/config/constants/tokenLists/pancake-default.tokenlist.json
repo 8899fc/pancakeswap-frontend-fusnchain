@@ -216,7 +216,7 @@
       "address": "0x11c44AED3d69152486D92B3161696FcF38F84dB8",
       "chainId": 7257,
       "decimals": 18,
-      "logoURI": "/images/tokens/wpop.png"
+      "logoURI": "/images/chains/8379.png?v=1"
     },
     {
       "name": "Tether USD",
@@ -240,7 +240,7 @@
       "address": "0xd04c65bF21ef6609663Cc2B1B9F5E4c1bd22C428",
       "chainId": 725700,
       "decimals": 18,
-      "logoURI": "/images/tokens/wpop.png"
+      "logoURI": "/images/chains/8379.png?v=1"
     },
     {
       "name": "Tether USD",
