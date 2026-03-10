@@ -1,5 +1,5 @@
 {
-  "name": "PopChain Warning List",
+  "name": "FUSN Unsupported List",
   "timestamp": "2025-09-19T12:00:00Z",
   "version": {
     "major": 1,
@@ -7,7 +7,7 @@
     "patch": 0
   },
   "tags": {},
-  "logoURI": "https://popchain.ai/logo.png",
-  "keywords": ["popchain", "warning"],
+  "logoURI": "https://fusn.network/logo.png",
+  "keywords": ["fusn", "unsupported"],
   "tokens": []
 }

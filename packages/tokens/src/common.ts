@@ -123,9 +123,9 @@ export const BUSD_GOERLI = new ERC20Token(
   'https://www.paxos.com/busd/',
 )
 
-// PopChain 测试网没有 BUSD，使用 USDT 作为稳定币
-const BUSD_POPCHAIN_TESTNET = new ERC20Token(
-  ChainId.POPCHAIN_TESTNET,
+// FUSN 测试网没有 BUSD，使用 USDT 作为稳定币
+const BUSD_FUSN_TESTNET = new ERC20Token(
+  ChainId.FUSN_TESTNET,
   '0x9373ee592e140058DfF4A956D67159D1c91b12B3', // 测试网 USDT 地址
   18,
   'USDT',
@@ -133,10 +133,10 @@ const BUSD_POPCHAIN_TESTNET = new ERC20Token(
   'https://tether.to'
 )
 
-// PopChain 主网没有 BUSD，使用 USDT 作为稳定币
-const BUSD_POPCHAIN_MAINNET = new ERC20Token(
-  ChainId.POPCHAIN,
-  '0xC6003142FD16Ad0b0A33B840173867CcDc2F4EC3', // 主网 USDT 地址
+// FUSN 主网没有 BUSD，使用 USDT 作为稳定币
+const BUSD_FUSN_MAINNET = new ERC20Token(
+  ChainId.FUSN,
+  '0x8512E197AFBd5a8e81a2FE836a64f94f8a519611', // 主网 USDT 地址
   18,
   'USDT',
   'Tether USD',
@@ -149,8 +149,8 @@ export const BUSD: Record<ChainId, ERC20Token> = {
   [ChainId.GOERLI]: BUSD_GOERLI,
   [ChainId.BSC]: BUSD_BSC,
   [ChainId.BSC_TESTNET]: BUSD_TESTNET,
-  [ChainId.POPCHAIN_TESTNET]: BUSD_POPCHAIN_TESTNET, // 测试网使用 USDT 作为稳定币
-  [ChainId.POPCHAIN]: BUSD_POPCHAIN_MAINNET, // 主网使用 USDT 作为稳定币
+  [ChainId.FUSN_TESTNET]: BUSD_FUSN_TESTNET,
+  [ChainId.FUSN]: BUSD_FUSN_MAINNET,
 }
 
 export const CAKE = {
@@ -158,9 +158,9 @@ export const CAKE = {
   [ChainId.BSC_TESTNET]: CAKE_TESTNET,
 }
 
-// PopChain 测试网 USDC (使用 USDT 地址)
-const USDC_POPCHAIN_TESTNET = new ERC20Token(
-  ChainId.POPCHAIN_TESTNET,
+// FUSN 测试网 USDC (使用 USDT 地址)
+const USDC_FUSN_TESTNET = new ERC20Token(
+  ChainId.FUSN_TESTNET,
   '0x9373ee592e140058DfF4A956D67159D1c91b12B3',
   18,
   'USDT',
@@ -168,9 +168,9 @@ const USDC_POPCHAIN_TESTNET = new ERC20Token(
   'https://tether.to'
 )
 
-// PopChain 主网 USDC
-const USDC_POPCHAIN_MAINNET = new ERC20Token(
-  ChainId.POPCHAIN,
+// FUSN 主网 USDC
+const USDC_FUSN_MAINNET = new ERC20Token(
+  ChainId.FUSN,
   '0x23E535391Ab0fbb0C897f2264ad8EE26BBa65624',
   6,
   'USDC',
@@ -184,13 +184,13 @@ export const USDC = {
   [ChainId.ETHEREUM]: USDC_ETH,
   [ChainId.RINKEBY]: USDC_RINKEBY,
   [ChainId.GOERLI]: USDC_GOERLI,
-  [ChainId.POPCHAIN]: USDC_POPCHAIN_MAINNET, // PopChain 主网 USDC
-  [ChainId.POPCHAIN_TESTNET]: USDC_POPCHAIN_TESTNET, // PopChain 测试网使用 USDT
+  [ChainId.FUSN]: USDC_FUSN_MAINNET,
+  [ChainId.FUSN_TESTNET]: USDC_FUSN_TESTNET,
 }
 
-// PopChain 测试网 USDT
-const USDT_POPCHAIN_TESTNET = new ERC20Token(
-  ChainId.POPCHAIN_TESTNET,
+// FUSN 测试网 USDT
+const USDT_FUSN_TESTNET = new ERC20Token(
+  ChainId.FUSN_TESTNET,
   '0x9373ee592e140058DfF4A956D67159D1c91b12B3',
   18,
   'USDT',
@@ -198,10 +198,10 @@ const USDT_POPCHAIN_TESTNET = new ERC20Token(
   'https://tether.to'
 )
 
-// PopChain 主网 USDT
-const USDT_POPCHAIN_MAINNET = new ERC20Token(
-  ChainId.POPCHAIN,
-  '0xC6003142FD16Ad0b0A33B840173867CcDc2F4EC3',
+// FUSN 主网 USDT
+const USDT_FUSN_MAINNET = new ERC20Token(
+  ChainId.FUSN,
+  '0x8512E197AFBd5a8e81a2FE836a64f94f8a519611',
   18,
   'USDT',
   'Tether USD',
@@ -214,8 +214,8 @@ export const USDT = {
   [ChainId.RINKEBY]: USDC_RINKEBY, // Rinkeby 没有 USDT，使用 USDC
   [ChainId.GOERLI]: USDC_GOERLI, // Goerli 没有 USDT，使用 USDC  
   [ChainId.BSC_TESTNET]: USDC_TESTNET, // BSC Testnet 没有 USDT，使用 USDC
-  [ChainId.POPCHAIN]: USDT_POPCHAIN_MAINNET, // PopChain 主网 USDT
-  [ChainId.POPCHAIN_TESTNET]: USDT_POPCHAIN_TESTNET, // PopChain 测试网 USDT
+  [ChainId.FUSN]: USDT_FUSN_MAINNET,
+  [ChainId.FUSN_TESTNET]: USDT_FUSN_TESTNET,
 }
 
 export const WBTC_ETH = new ERC20Token(

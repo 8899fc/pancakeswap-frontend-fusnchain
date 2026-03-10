@@ -136,8 +136,8 @@ async function onRemove() {
 else if (signatureData !== null) {
   // removeLiquidityETHWithPermit - 移除流动性并接收 ETH
   if (oneCurrencyIsNative) {
-    // PopChain 使用标准 Uniswap Router，不支持 SupportingFeeOnTransferTokens 函数
-    if (isPopChain) {
+    // FUSN 使用标准 Uniswap Router，不支持 SupportingFeeOnTransferTokens 函数
+    if (isFusn) {
       methodNames = ['removeLiquidityETHWithPermit']
     } else {
       methodNames = [
@@ -224,7 +224,7 @@ const onUserInput = useCallback(
 
 ## 核心流程总结
 
-1. **检查支持性**: 首先检查链是否支持 permit（如 PopChain 不支持）
+1. **检查支持性**: 首先检查链是否支持 permit（如 FUSN 需按 Router 能力降级）
 2. **获取 nonce 和 token 名称**: 调用合约的 `nonces()` 和 `name()` 方法获取当前 nonce 和实际 token 名称
 3. **构建 EIP-712 数据**: 使用从合约读取的实际 token 名称构建包含 domain、类型定义和消息的完整数据结构
 4. **请求签名**: 使用 `eth_signTypedData_v4` 请求用户签名
@@ -240,7 +240,7 @@ const onUserInput = useCallback(
 - **动态获取 token 名称**: 从合约动态读取 token 名称（如 "LP Token"），而不是硬编码，确保 EIP-712 domain 名称与合约一致
 - **降级处理**: 如果 permit 不支持或失败，自动回退到传统的 `approve` 方式
 - **安全性**: 在执行移除流动性前，严格检查授权状态
-- **PopChain 支持**: PopChain 现在也支持 permit 功能。如果 Router 合约不支持 permit 方法，代码会自动降级到 approve
+- **FUSN 支持**: FUSN 也支持 permit 功能。如果 Router 合约不支持 permit 方法，代码会自动降级到 approve
 
 ## 重要修复
 
@@ -255,13 +255,13 @@ tokenName = await pairContractRead.name()
 
 ## 功能恢复
 
-**之前**: 由于签名验证失败，PopChain 被硬编码为跳过 permit 功能，直接使用 approve。
+**之前**: 由于签名验证失败，FUSN 曾被硬编码为跳过 permit 功能，直接使用 approve。
 
-**现在**: 修复了 EIP-712 domain name 问题后，PopChain 现在也可以使用 permit 功能了。代码会自动检测合约是否支持 permit（通过调用 `nonces()` 方法），如果支持就使用 permit，如果不支持或失败就自动降级到 approve。
+**现在**: 修复了 EIP-712 domain name 问题后，FUSN 现在也可以使用 permit 功能了。代码会自动检测合约是否支持 permit（通过调用 `nonces()` 方法），如果支持就使用 permit，如果不支持或失败就自动降级到 approve。
 
 **关键改进**:
-- ✅ 移除了 PopChain 的特殊跳过逻辑
-- ✅ 所有链（包括 PopChain）现在都会尝试 permit
+- ✅ 移除了 FUSN 的特殊跳过逻辑
+- ✅ 所有链（包括 FUSN）现在都会尝试 permit
 - ✅ 如果 Router 不支持 permit，自动降级到 approve（通过 try-catch 和 gas estimation 失败处理）
-- ✅ PopChain 在使用 permit 时，对于包含原生币的交易对，只使用 `removeLiquidityETHWithPermit`（不支持 SupportingFeeOnTransferTokens 版本）
+- ✅ FUSN 在使用 permit 时，对于包含原生币的交易对，只使用 `removeLiquidityETHWithPermit`（不支持 SupportingFeeOnTransferTokens 版本）
 

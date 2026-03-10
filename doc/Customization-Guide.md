@@ -1,5 +1,19 @@
 # PancakeSwap 自定义功能指南
 
+## FUSN 品牌与链参数覆盖（优先使用）
+
+当前项目已切换到 FUSN，进行前端品牌或配置自定义时，优先采用以下基线：
+
+- 品牌名称：`FusnSwap`
+- 链名称：`FusnChain`
+- Chain ID：`8379`
+- 原生币：`FUSN`
+- 包装代币：`WFUSN`
+- RPC：`https://rpc.fusn.network`
+- Explorer：`https://scan.fusn.network`
+
+> 说明：本文后续大部分是通用前端自定义能力（Logo、跳转、菜单等）；如出现旧品牌或旧链字段，请按上面 FUSN 值替换。
+
 本文档介绍PancakeSwap前端项目中的各种自定义功能，包括Logo替换、页面重定向等样式和行为定制选项。
 
 ## 目录
@@ -155,8 +169,8 @@ const IndexPage = ({ totalTx30Days, addressCount30Days, tvl }) => {
 | 输入URL | 重定向目标 | 说明 |
 |---------|------------|------|
 | `http://localhost:3000/` | `/swap` | 基本重定向 |
-| `http://localhost:3000/?chainId=7257` | `/swap?chainId=7257` | 保留chainId参数 |
-| `http://localhost:3000/?chainId=7257&test=123` | `/swap?chainId=7257&test=123` | 保留多个参数 |
+| `http://localhost:3000/?chainId=8379` | `/swap?chainId=8379` | 保留chainId参数 |
+| `http://localhost:3000/?chainId=8379&test=123` | `/swap?chainId=8379&test=123` | 保留多个参数 |
 
 ### 测试和验证
 
@@ -732,7 +746,7 @@ return (
 
 ### 概述
 
-项目已将浏览器标题和品牌名称从"PancakeSwap"更改为"PopChainSwap"，提供统一的品牌体验。包括：
+项目已将浏览器标题和品牌名称从 "PancakeSwap" 更改为 "FusnSwap"，提供统一的品牌体验。包括：
 - 🏷️ 浏览器标题更新
 - 📋 Meta标签和描述更新
 - 🌐 PWA应用名称更新
@@ -746,13 +760,13 @@ return (
 
 ```typescript
 export const DEFAULT_META: PageMeta = {
-  title: 'PopChainSwap',
-  description: 'The most popular AMM on PopChain! Earn tokens through yield farming and liquidity provision...',
+  title: 'FusnSwap',
+  description: 'The most popular AMM on FusnChain! Earn tokens through yield farming and liquidity provision...',
   // ...
 }
 
 // 默认标题后缀
-defaultTitleSuffix: t('PopChainSwap'),
+defaultTitleSuffix: t('FusnSwap'),
 ```
 
 #### 2. HTML Meta标签
@@ -760,10 +774,10 @@ defaultTitleSuffix: t('PopChainSwap'),
 **文件位置：** `apps/web/src/pages/_app.tsx`
 
 ```typescript
-<meta name="description" content="Advanced DeFi exchange on PopChain..." />
-<meta name="twitter:title" content="🚀 PopChainSwap - Advanced DeFi exchange on PopChain" />
-<meta name="twitter:description" content="The most popular AMM on PopChain!..." />
-<title>PopChainSwap</title>
+<meta name="description" content="Advanced DeFi exchange on FusnChain..." />
+<meta name="twitter:title" content="FusnSwap - Advanced DeFi exchange on FusnChain" />
+<meta name="twitter:description" content="The most popular AMM on FusnChain!..." />
+<title>FusnSwap</title>
 ```
 
 #### 3. PWA应用配置
@@ -772,10 +786,10 @@ defaultTitleSuffix: t('PopChainSwap'),
 
 ```json
 {
-  "short_name": "PopChainSwap",
-  "name": "PopChainSwap",
-  "description": "Advanced DeFi exchange on PopChain",
-  "homepage_url": "https://popchain.ai"
+  "short_name": "FusnSwap",
+  "name": "FusnSwap",
+  "description": "Advanced DeFi exchange on FusnChain",
+  "homepage_url": "https://fusn.network"
 }
 ```
 
@@ -792,26 +806,26 @@ defaultTitleSuffix: t('PopChainSwap'),
 
 ```json
 {
-  "PancakeSwap": "PopChainSwap",
-  "The PancakeSwap": "PopChainSwap"
+  "PancakeSwap": "FusnSwap",
+  "The PancakeSwap": "FusnSwap"
 }
 ```
 
 ### 更新的内容
 
 **浏览器标题：**
-- 主页标题：`PopChainSwap`
-- 页面标题格式：`[页面名称] | PopChainSwap`
-- PWA应用名称：`PopChainSwap`
+- 主页标题：`FusnSwap`
+- 页面标题格式：`[页面名称] | FusnSwap`
+- PWA应用名称：`FusnSwap`
 
 **Meta描述：**
-- 从"PancakeSwap on BSC"更新为"PopChainSwap on PopChain"
-- 强调PopChain生态系统
+- 从 "PancakeSwap on BSC" 更新为 "FusnSwap on FusnChain"
+- 强调 FusnChain 生态系统
 - 保持DeFi功能描述的准确性
 
 **社交媒体标签：**
-- Twitter标题：`🚀 PopChainSwap - Advanced DeFi exchange on PopChain`
-- Twitter描述：强调PopChain平台特色
+- Twitter标题：`FusnSwap - Advanced DeFi exchange on FusnChain`
+- Twitter描述：强调 FusnChain 平台特色
 - 保持summary_large_image卡片格式
 
 ### 品牌一致性
@@ -831,13 +845,13 @@ defaultTitleSuffix: t('PopChainSwap'),
 ### SEO和营销优化
 
 **关键词更新：**
-- "PopChain"替代"BSC/BNB Smart Chain"
-- "PopChainSwap"替代"PancakeSwap"
+- "FusnChain" 替代 "BSC/BNB Smart Chain"
+- "FusnSwap" 替代 "PancakeSwap"
 - 保持DeFi、AMM、交易等核心关键词
 
 **用户体验：**
 - 浏览器书签显示正确的品牌名称
-- PWA安装后显示PopChainSwap应用名
+- PWA安装后显示 FusnSwap 应用名
 - 社交媒体分享显示正确的品牌信息
 
 ---
@@ -1038,14 +1052,14 @@ A: 这是历史架构原因：
 3. **数据源差异**：不同链使用不同的subgraph数据源
 
 #### **解决方案**
-1. **类型扩展**：已将相关组件类型扩展为`'ETH' | 'BSC' | 'POPCHAIN'`
+1. **类型扩展**：已将相关组件类型扩展为`'ETH' | 'BSC' | 'FUSN'`
 2. **构建配置**：在`next.config.mjs`中配置跳过类型检查
 3. **渐进适配**：优先保证核心功能，逐步扩展Info页面支持
 
 #### **链支持级别**
 - **BSC**: 完全支持（原生）
 - **ETH**: 基本支持（Info页面）
-- **POPCHAIN**: 核心支持（Swap/Liquidity + 逐步扩展）
+- **FUSN**: 核心支持（Swap/Liquidity + 逐步扩展）
 
 ### Logo相关问题
 
@@ -1257,8 +1271,8 @@ useEffect(() => {
   let redirectPath = '/swap'  // 默认目标
   
   // 根据chainId重定向到不同页面
-  if (query.chainId === '7257') {
-    redirectPath = '/swap?chainId=7257'
+  if (query.chainId === '8379') {
+    redirectPath = '/swap?chainId=8379'
   } else if (query.action === 'pool') {
     redirectPath = '/liquidity'
   }
@@ -1395,7 +1409,7 @@ export const languages: Record<string, Language> = {
 - ✅ 帮助按钮隐藏 - 隐藏"Need help?"等帮助元素
 - ✅ 钓鱼警告隐藏 - 隐藏顶部钓鱼警告横幅
 - ✅ 用户菜单精简 - 隐藏NFT和个人资料功能
-- ✅ 品牌名称更新 - 浏览器标题更改为PopChainSwap
+- ✅ 品牌名称更新 - 浏览器标题更改为 FusnSwap
 - ✅ 国际化语言精简 - 只保留7种核心语言支持
 - ✅ 查询参数保留 - 重定向时自动保留URL参数
 - ✅ 双重重定向机制 - 服务器端+客户端保障

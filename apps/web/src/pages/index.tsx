@@ -62,7 +62,7 @@ export const getStaticProps: GetStaticProps = async () => {
 
   if (process.env.SF_HEADER) {
     try {
-      const [days30AgoBlock] = await getBlocksFromTimestamps([getUnixTime(days30Ago)], 'desc', 500, 'POPCHAIN')
+      const [days30AgoBlock] = await getBlocksFromTimestamps([getUnixTime(days30Ago)], 'desc', 500, 'FUSN')
 
       if (!days30AgoBlock) {
         throw new Error('No block found for 30 days ago')

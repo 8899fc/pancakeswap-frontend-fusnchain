@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Footer Hiding - Clean interface by hiding page footer components
   - Help Button Hiding - Remove "Need help?" and help elements for cleaner UI
   - User Menu Simplification - Hide NFT and profile features for focused experience
-  - Brand Name Update - Browser title changed to "PopChainSwap"
+  - Brand Name Update - Browser title changed to "FusnSwap"
   - Language Support Optimization - Streamlined to 7 core languages
   - Environment variable control for flexible configuration
   - Test pages for validation (`/test-logo`, `/test-redirect`, `/test-theme`)

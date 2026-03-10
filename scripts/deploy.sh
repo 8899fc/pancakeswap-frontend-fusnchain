@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# PopChainSwap 部署脚本
+# FusnSwap 部署脚本
 # 使用方法: ./scripts/deploy.sh [production|staging]
 
 set -e  # 遇到错误时退出
@@ -9,9 +9,9 @@ set -e  # 遇到错误时退出
 DEPLOY_ENV=${1:-production}
 PROJECT_ROOT="/Users/huzhichu/Documents/project/luma/pancakeswap-frontend-fork-master"
 WEB_DIR="$PROJECT_ROOT/apps/web"
-DEPLOY_DIR="/var/www/popchainswap"
+DEPLOY_DIR="/var/www/fusnswap"
 
-echo "🚀 开始部署 PopChainSwap ($DEPLOY_ENV)"
+echo "🚀 开始部署 FusnSwap ($DEPLOY_ENV)"
 
 # 1. 检查构建文件
 echo "📋 检查构建文件..."
@@ -62,13 +62,13 @@ sudo chmod -R 755 $DEPLOY_DIR
 echo "🔄 重启服务..."
 if command -v pm2 &> /dev/null; then
     # 使用PM2管理
-    pm2 stop popchainswap 2>/dev/null || true
-    pm2 delete popchainswap 2>/dev/null || true
+    pm2 stop fusnswap 2>/dev/null || true
+    pm2 delete fusnswap 2>/dev/null || true
     pm2 start $DEPLOY_DIR/ecosystem.config.js
     pm2 save
 else
     # 使用systemd管理
-    sudo systemctl restart popchainswap 2>/dev/null || true
+    sudo systemctl restart fusnswap 2>/dev/null || true
 fi
 
 # 9. 验证部署
@@ -82,7 +82,7 @@ if curl -f -s http://localhost:3000 > /dev/null; then
 else
     echo "❌ 部署可能有问题，请检查日志"
     if command -v pm2 &> /dev/null; then
-        echo "📋 PM2日志: pm2 logs popchainswap"
+        echo "📋 PM2日志: pm2 logs fusnswap"
     fi
     exit 1
 fi
@@ -90,7 +90,7 @@ fi
 # 10. 清理旧备份 (保留最近3个)
 echo "🧹 清理旧备份..."
 cd /var/www
-ls -t popchainswap.backup.* 2>/dev/null | tail -n +4 | xargs -r sudo rm -rf
+ls -t fusnswap.backup.* 2>/dev/null | tail -n +4 | xargs -r sudo rm -rf
 
 echo "🎉 部署完成！"
 echo ""
@@ -102,11 +102,11 @@ echo "   - 时间: $(date)"
 echo ""
 echo "🔧 管理命令:"
 if command -v pm2 &> /dev/null; then
-    echo "   - 查看日志: pm2 logs popchainswap"
-    echo "   - 重启服务: pm2 restart popchainswap"
-    echo "   - 停止服务: pm2 stop popchainswap"
+    echo "   - 查看日志: pm2 logs fusnswap"
+    echo "   - 重启服务: pm2 restart fusnswap"
+    echo "   - 停止服务: pm2 stop fusnswap"
 else
-    echo "   - 查看日志: sudo journalctl -u popchainswap -f"
-    echo "   - 重启服务: sudo systemctl restart popchainswap"
-    echo "   - 停止服务: sudo systemctl stop popchainswap"
+    echo "   - 查看日志: sudo journalctl -u fusnswap -f"
+    echo "   - 重启服务: sudo systemctl restart fusnswap"
+    echo "   - 停止服务: sudo systemctl stop fusnswap"
 fi

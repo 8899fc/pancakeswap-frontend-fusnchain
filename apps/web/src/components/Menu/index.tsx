@@ -6,7 +6,7 @@ import { useTranslation, languageList } from '@pancakeswap/localization'
 import { NetworkSwitcher } from 'components/NetworkSwitcher'
 import useTheme from 'hooks/useTheme'
 import { useCakeBusdPrice } from 'hooks/useBUSDPrice'
-import { usePopBusdPrice } from 'hooks/usePopPrice'
+import useFusnPrice from 'hooks/usePopPrice'
 // import { usePhishingBannerManager } from 'state/user/hooks' // 钓鱼警告已注释
 import PopPrice from 'components/PopPrice'
 import LOGO_CONFIG from 'config/logo'
@@ -20,7 +20,7 @@ import { SettingsMode } from './GlobalSettings/types'
 const Menu = (props) => {
   const { isDark, setTheme } = useTheme()
   const cakePriceUsd = useCakeBusdPrice({ forceMainnet: true })
-  const popPriceUsd = usePopBusdPrice({ forceMainnet: true })
+  const fusnPriceUsd = useFusnPrice({ forceMainnet: true })
   const { currentLanguage, setLanguage, t } = useTranslation()
   const { pathname } = useRouter()
   // const [showPhishingWarningBanner] = usePhishingBannerManager() // 钓鱼警告已注释
@@ -48,7 +48,7 @@ const Menu = (props) => {
         rightSide={
           <>
             <Flex alignItems="center" mr="12px">
-              <PopPrice popPriceUsd={popPriceUsd} showSkeleton={false} />
+              <PopPrice fusnPriceUsd={fusnPriceUsd} showSkeleton={false} />
             </Flex>
             <GlobalSettings mode={SettingsMode.GLOBAL} />
             <NetworkSwitcher />

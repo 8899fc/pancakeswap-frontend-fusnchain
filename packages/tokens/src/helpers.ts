@@ -10,8 +10,8 @@ export const EMPTY_LIST: TokenAddressMap<ChainId> = {
   [ChainId.GOERLI]: {},
   [ChainId.BSC]: {},
   [ChainId.BSC_TESTNET]: {},
-  [ChainId.POPCHAIN]: {},
-  [ChainId.POPCHAIN_TESTNET]: {},
+  [ChainId.FUSN]: {},
+  [ChainId.FUSN_TESTNET]: {},
 }
 
 export function serializeTokens(unserializedTokens) {

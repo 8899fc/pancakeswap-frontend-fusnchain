@@ -35,8 +35,7 @@ const getOverviewChartData = async (
   skip: number,
 ): Promise<{ data?: ChartEntry[]; error: boolean }> => {
   try {
-    // PopChain 使用 uniswapDayDatas，其他链使用 pancakeDayDatas
-    if (chainName === 'POPCHAIN') {
+    if (chainName === 'FUSN') {
       const { uniswapDayDatas } = await getMultiChainQueryEndPointWithStableSwap(
         chainName,
       ).request<{ uniswapDayDatas: any[] }>(UNISWAP_DAY_DATAS, {

@@ -66,17 +66,17 @@ function MyApp(props: AppProps<{ initialReduxState: any }>) {
         />
         <meta
           name="description"
-          content="Advanced DeFi exchange on PopChain. Discover PopChainSwap, the leading DEX with secure trading, liquidity pools, and yield farming opportunities."
+          content="Advanced DeFi exchange on FusnChain. Discover FusnSwap, the leading DEX with secure trading, liquidity pools, and yield farming opportunities."
         />
         <meta name="theme-color" content="#1FC7D4" />
         <meta name="twitter:image" content="https://luma-img.oss-cn-hongkong.aliyuncs.com/hero.jpg" />
         <meta
           name="twitter:description"
-          content="The most popular AMM on PopChain! Secure trading, liquidity provision, and DeFi features on a platform you can trust."
+          content="The most popular AMM on FusnChain! Secure trading, liquidity provision, and DeFi features on a platform you can trust."
         />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="🚀 PopChainSwap - Advanced DeFi exchange on PopChain" />
-        <title>PopChainSwap</title>
+        <meta name="twitter:title" content="FusnSwap - Advanced DeFi exchange on FusnChain" />
+        <title>FusnSwap</title>
         {(Component as NextPageWithLayout).mp && (
           // eslint-disable-next-line @next/next/no-sync-scripts
           <script src="https://public.bnbstatic.com/static/js/mp-webview-sdk/webview-v1.0.0.min.js" id="mp-webview" />

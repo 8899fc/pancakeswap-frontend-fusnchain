@@ -1,5 +1,18 @@
 # Next.js 部署指南
 
+## FUSN 当前部署基线（优先使用）
+
+在 FUSN 版本中，以下值应作为默认部署配置：
+
+- 应用品牌建议：`FusnSwap`
+- Chain ID：`8379`
+- RPC：`https://rpc.fusn.network`
+- 区块浏览器：`https://scan.fusn.network`
+- 原生币符号：`FUSN`
+- 包装代币符号：`WFUSN`
+
+> 说明：本文其余章节主要是通用 Next.js 部署流程；若出现旧链命名示例，请以上述 FUSN 配置为准。
+
 ## 📦 构建文件部署说明
 
 ### 🎯 构建输出结构
@@ -69,7 +82,7 @@ npm install -g pm2
 cat > ecosystem.config.js << 'EOF'
 module.exports = {
   apps: [{
-    name: 'popchainswap',
+    name: 'fusnswap',
     script: 'npx',
     args: 'next start -p 3000',
     cwd: '/path/to/deployment',
@@ -137,10 +150,10 @@ CMD ["node", "server.js"]
 #### 2. 构建和运行Docker
 ```bash
 # 构建镜像
-docker build -t popchainswap .
+docker build -t fusnswap .
 
 # 运行容器
-docker run -p 3000:3000 popchainswap
+docker run -p 3000:3000 fusnswap
 ```
 
 ### 方案三：静态部署 (仅适用于静态页面)
@@ -229,8 +242,8 @@ EOF
 ```bash
 # 创建 .env.production
 NODE_ENV=production
-NEXT_PUBLIC_CHAIN_ID=7257
-NEXT_PUBLIC_NODE_PRODUCTION=https://rpc.popchain.ai
+NEXT_PUBLIC_CHAIN_ID=8379
+NEXT_PUBLIC_NODE_PRODUCTION=https://rpc.fusn.network
 NEXT_PUBLIC_USE_CUSTOM_LOGO=true
 
 # 其他必需的环境变量...
@@ -241,7 +254,7 @@ NEXT_PUBLIC_USE_CUSTOM_LOGO=true
 # 启动时设置
 PORT=3000 \
 NODE_ENV=production \
-NEXT_PUBLIC_CHAIN_ID=7257 \
+NEXT_PUBLIC_CHAIN_ID=8379 \
 npm start
 ```
 

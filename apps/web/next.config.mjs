@@ -120,6 +120,11 @@ const config = {
         permanent: false,
       },
       {
+        source: '/home',
+        destination: '/swap',
+        permanent: false,
+      },
+      {
         source: '/send',
         destination: '/swap',
         permanent: true,

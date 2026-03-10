@@ -6,8 +6,8 @@ export enum ChainId {
   GOERLI = 5,
   BSC = 56,
   BSC_TESTNET = 97,
-  POPCHAIN = 7257,
-  POPCHAIN_TESTNET = 725700,
+  FUSN = 8379,
+  FUSN_TESTNET = 725700,
 }
 
 export const FACTORY_ADDRESS = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
@@ -20,8 +20,8 @@ export const FACTORY_ADDRESS_MAP: Record<number, string> = {
   [ChainId.GOERLI]: FACTORY_ADDRESS_ETH,
   [ChainId.BSC]: FACTORY_ADDRESS,
   [ChainId.BSC_TESTNET]: '0x6725f303b657a9451d8ba641348b6761a6cc7a17',
-  [ChainId.POPCHAIN]: '0x34d4d478a6e3c49B7427deCd4846AE532689183E', // PopChain 主网 Factory
-  [ChainId.POPCHAIN_TESTNET]: '0x4377421f58B824C9D56CE773d8dde111590db87b',
+  [ChainId.FUSN]: '0x750ddB18cEF9fFc5fe12980c585db25FbC08dDBe',
+  [ChainId.FUSN_TESTNET]: '0x4377421f58B824C9D56CE773d8dde111590db87b',
 }
 export const INIT_CODE_HASH = '0x00fb7f630766e6a796048ea87d01acd3068e8ff67d078148a3fa3f4a84f69bd5'
 
@@ -32,8 +32,8 @@ export const INIT_CODE_HASH_MAP: Record<number, string> = {
   [ChainId.GOERLI]: INIT_CODE_HASH_ETH,
   [ChainId.BSC]: INIT_CODE_HASH,
   [ChainId.BSC_TESTNET]: '0xd0d4c4cd0848c93cb4fd1f498d7013ee6bfb25783ea21593d5834f5d250ece66',
-  [ChainId.POPCHAIN]: '0xefee83905acdae3ba6183cb5c058311536b86ef082ec213a50270f068af21b61', // PopChain 主网 INIT_CODE
-  [ChainId.POPCHAIN_TESTNET]: '0xdf5f44cb87ffe0249e927229179c1c81d0ea3de41a436c531cacddd921368d0b', // PopChain 测试网 INIT_CODE
+  [ChainId.FUSN]: '0x6f82a825d9ef3dda734980dc490e2dd61514a0809a3c249cf92118a80d1ca977',
+  [ChainId.FUSN_TESTNET]: '0xdf5f44cb87ffe0249e927229179c1c81d0ea3de41a436c531cacddd921368d0b',
 }
 
 export const WETH9 = {
@@ -90,22 +90,22 @@ export const WBNB = {
   ),
 }
 
-export const WPOP = {
-  [ChainId.POPCHAIN]: new ERC20Token(
-    ChainId.POPCHAIN,
-    '0x11c44AED3d69152486D92B3161696FcF38F84dB8',
+export const WFUSN = {
+  [ChainId.FUSN]: new ERC20Token(
+    ChainId.FUSN,
+    '0x39Da1EdC75798EAB229B7D92593E0a6684645A70',
     18,
-    'WPOP',
-    'Wrapped POP',
-    'https://popchain.ai'
+    'WFUSN',
+    'Wrapped FUSN',
+    'https://fusn.network'
   ),
-  [ChainId.POPCHAIN_TESTNET]: new ERC20Token(
-    ChainId.POPCHAIN_TESTNET,
+  [ChainId.FUSN_TESTNET]: new ERC20Token(
+    ChainId.FUSN_TESTNET,
     '0xd04c65bF21ef6609663Cc2B1B9F5E4c1bd22C428',
     18,
-    'WPOP',
-    'Wrapped POP',
-    'https://popchain.ai'
+    'WFUSN',
+    'Wrapped FUSN',
+    'https://fusn.network'
   ),
 }
 
@@ -115,8 +115,8 @@ export const WNATIVE: Record<number, ERC20Token> = {
   [ChainId.GOERLI]: WETH9[ChainId.GOERLI],
   [ChainId.BSC]: WBNB[ChainId.BSC],
   [ChainId.BSC_TESTNET]: WBNB[ChainId.BSC_TESTNET],
-  [ChainId.POPCHAIN]: WPOP[ChainId.POPCHAIN], // 主网使用新的 WPOP 配置
-  [ChainId.POPCHAIN_TESTNET]: WPOP[ChainId.POPCHAIN_TESTNET],
+  [ChainId.FUSN]: WFUSN[ChainId.FUSN],
+  [ChainId.FUSN_TESTNET]: WFUSN[ChainId.FUSN_TESTNET],
 }
 
 export const NATIVE: Record<
@@ -140,14 +140,14 @@ export const NATIVE: Record<
     symbol: 'tBNB',
     decimals: 18,
   },
-  [ChainId.POPCHAIN]: {
-    name: 'PopChain Token',
-    symbol: 'POP',
+  [ChainId.FUSN]: {
+    name: 'FusnChain Token',
+    symbol: 'FUSN',
     decimals: 18,
   },
-  [ChainId.POPCHAIN_TESTNET]: {
-    name: 'PopChain Token',
-    symbol: 'POP',
+  [ChainId.FUSN_TESTNET]: {
+    name: 'FusnChain Token',
+    symbol: 'FUSN',
     decimals: 18,
   },
 }

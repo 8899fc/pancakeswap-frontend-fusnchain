@@ -33,8 +33,7 @@ const getOverviewData = async (
     totalLiquidityUSD
   `
   
-  // PopChain 使用 Uniswap V2 schema，字段略有不同
-  if (chainName === 'POPCHAIN') {
+  if (chainName === 'FUSN') {
     factoryString = 'uniswapFactories'
     queryFields = `
       totalVolumeUSD
@@ -102,7 +101,7 @@ const useFetchProtocolData = (): ProtocolFetchState => {
       
       // 根据不同链选择正确的 factory 数据
       const getFactoryData = (responseData: OverviewResponse | undefined) => {
-        if (chainName === 'POPCHAIN') {
+        if (chainName === 'FUSN') {
           return responseData?.uniswapFactories?.[0]
         }
         return responseData?.pancakeFactories?.[0] || responseData?.factories?.[0]

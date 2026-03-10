@@ -3,15 +3,14 @@ import { ChainId } from '@pancakeswap/sdk'
 export const GRAPH_API_PROFILE = 'https://api.thegraph.com/subgraphs/name/pancakeswap/profile'
 export const GRAPH_API_PREDICTION_BNB = 'https://api.thegraph.com/subgraphs/name/pancakeswap/prediction-v2'
 
-// PopChain subgraph endpoint
-export const GRAPH_API_POPCHAIN = 'https://subgraph.popchain.ai/subgraphs/name/popchain-v2-swap'
+export const GRAPH_API_FUSN = 'https://subgraph.fush.network/subgraphs/name/fusnswap/exchange-v2/'
 
 // Subgraph endpoints by chain ID
 export const SUBGRAPH_ENDPOINTS = {
   [ChainId.BSC]: 'https://api.thegraph.com/subgraphs/name/pancakeswap/exchange-v2',
   [ChainId.ETHEREUM]: 'https://api.thegraph.com/subgraphs/name/pancakeswap/exhange-eth',
-  [ChainId.POPCHAIN]: GRAPH_API_POPCHAIN, // PopChain 主网使用相同的 subgraph
-  [ChainId.POPCHAIN_TESTNET]: GRAPH_API_POPCHAIN,
+  [ChainId.FUSN]: GRAPH_API_FUSN,
+  [ChainId.FUSN_TESTNET]: GRAPH_API_FUSN,
 } as const
 export const GRAPH_API_PREDICTION_CAKE = 'https://api.thegraph.com/subgraphs/name/pancakeswap/prediction-cake'
 
@@ -36,8 +35,8 @@ export const BLOCKS_CLIENT_ETH = 'https://api.thegraph.com/subgraphs/name/blockl
 export const STABLESWAP_SUBGRAPH_CLIENT = 'https://api.thegraph.com/subgraphs/name/pancakeswap/exchange-stableswap'
 export const GRAPH_API_NFTMARKET = 'https://api.thegraph.com/subgraphs/name/pancakeswap/nft-market'
 export const GRAPH_HEALTH = 'https://api.thegraph.com/index-node/graphql'
-export const INFO_CLIENT_POPCHAIN = 'https://subgraph.popchain.ai/subgraphs/name/popchain-v2-swap'
-export const INFO_CLIENT_POPCHAIN_TESTNET = 'https://subgraph.popchain.ai/subgraphs/name/popchain-v2-swap'
+export const INFO_CLIENT_FUSN = 'https://subgraph.fush.network/subgraphs/name/fusnswap/exchange-v2/'
+export const INFO_CLIENT_FUSN_TESTNET = 'https://subgraph.fush.network/subgraphs/name/fusnswap/exchange-v2/'
 
 export const TC_MOBOX_SUBGRAPH = 'https://api.thegraph.com/subgraphs/name/pancakeswap/trading-competition-v3'
 export const TC_MOD_SUBGRAPH = 'https://api.thegraph.com/subgraphs/name/pancakeswap/trading-competition-v4'
@@ -53,13 +52,13 @@ export const CELER_API = 'https://api.celerscan.com/scan'
 export const INFO_CLIENT_WITH_CHAIN = {
   [ChainId.BSC]: INFO_CLIENT,
   [ChainId.ETHEREUM]: INFO_CLIENT_ETH,
-  [ChainId.POPCHAIN]: INFO_CLIENT_POPCHAIN, // PopChain 主网使用 PopChain Info Client
-  [ChainId.POPCHAIN_TESTNET]: INFO_CLIENT_POPCHAIN, // PopChain 测试网使用 PopChain Info Client
+  [ChainId.FUSN]: INFO_CLIENT_FUSN,
+  [ChainId.FUSN_TESTNET]: INFO_CLIENT_FUSN,
 }
 
 export const BLOCKS_CLIENT_WITH_CHAIN = {
   [ChainId.BSC]: BLOCKS_CLIENT,
   [ChainId.ETHEREUM]: BLOCKS_CLIENT_ETH,
-  [ChainId.POPCHAIN]: GRAPH_API_POPCHAIN, // PopChain 主网使用 PopChain subgraph
-  [ChainId.POPCHAIN_TESTNET]: GRAPH_API_POPCHAIN, // PopChain 测试网使用 PopChain subgraph
+  [ChainId.FUSN]: GRAPH_API_FUSN,
+  [ChainId.FUSN_TESTNET]: GRAPH_API_FUSN,
 }

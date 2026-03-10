@@ -9,9 +9,9 @@ import keyBy from 'lodash/keyBy'
 import { EMPTY_LIST } from '@pancakeswap/tokens'
 import uniqBy from 'lodash/uniqBy'
 import { useMemo } from 'react'
-import DEFAULT_TOKEN_LIST from '../../config/constants/tokenLists/popchain-default.tokenlist.json'
-import UNSUPPORTED_TOKEN_LIST from '../../config/constants/tokenLists/popchain-unsupported.tokenlist.json'
-import WARNING_TOKEN_LIST from '../../config/constants/tokenLists/popchain-warning.tokenlist.json'
+import DEFAULT_TOKEN_LIST from '../../config/constants/tokenLists/fusn-default.tokenlist.json'
+import UNSUPPORTED_TOKEN_LIST from '../../config/constants/tokenLists/fusn-unsupported.tokenlist.json'
+import WARNING_TOKEN_LIST from '../../config/constants/tokenLists/fusn-warning.tokenlist.json'
 import { listsAtom } from './lists'
 
 type TokenAddressMap = TTokenAddressMap<ChainId>
@@ -182,8 +182,8 @@ function combineMaps(map1: TokenAddressMap, map2: TokenAddressMap): TokenAddress
     [ChainId.GOERLI]: { ...map1[ChainId.GOERLI], ...map2[ChainId.GOERLI] },
     [ChainId.BSC]: { ...map1[ChainId.BSC], ...map2[ChainId.BSC] },
     [ChainId.BSC_TESTNET]: { ...map1[ChainId.BSC_TESTNET], ...map2[ChainId.BSC_TESTNET] },
-    [ChainId.POPCHAIN]: { ...map1[ChainId.POPCHAIN], ...map2[ChainId.POPCHAIN] },
-    [ChainId.POPCHAIN_TESTNET]: { ...map1[ChainId.POPCHAIN_TESTNET], ...map2[ChainId.POPCHAIN_TESTNET] },
+    [ChainId.FUSN]: { ...map1[ChainId.FUSN], ...map2[ChainId.FUSN] },
+    [ChainId.FUSN_TESTNET]: { ...map1[ChainId.FUSN_TESTNET], ...map2[ChainId.FUSN_TESTNET] },
   }
 }
 

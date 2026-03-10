@@ -1,6 +1,6 @@
 import { BinanceWalletConnector } from '@pancakeswap/wagmi/connectors/binanceWallet'
 import { BloctoConnector } from '@pancakeswap/wagmi/connectors/blocto'
-import { bsc, /* bscTest, goerli, rinkeby, */ mainnet, popchain, popchainMainnet } from '@pancakeswap/wagmi/chains'
+import { bsc, /* bscTest, goerli, rinkeby, */ mainnet, fusnMainnet } from '@pancakeswap/wagmi/chains'
 import { configureChains, createClient } from 'wagmi'
 import memoize from 'lodash/memoize'
 import { CoinbaseWalletConnector } from 'wagmi/connectors/coinbaseWallet'
@@ -10,7 +10,7 @@ import { WalletConnectConnector } from 'wagmi/connectors/walletConnect'
 import { jsonRpcProvider } from 'wagmi/providers/jsonRpc'
 import { SafeConnector } from '@gnosis.pm/safe-apps-wagmi'
 
-const CHAINS = [/* bsc, mainnet, bscTest, rinkeby, goerli, */ popchainMainnet, popchain] // PopChain 主网和测试网
+const CHAINS = [fusnMainnet]
 
 const getNodeRealUrl = (networkName: string) => {
   let host = null
@@ -101,7 +101,7 @@ export const metaMaskConnector = new MetaMaskConnector({
 const bloctoConnector = new BloctoConnector({
   chains,
   options: {
-    defaultChainId: 7257, // 改为 PopChain 主网
+    defaultChainId: 8379,
     appId: 'e2f2f0cd-3ceb-4dec-b293-bb555f2ed5af',
   },
 })

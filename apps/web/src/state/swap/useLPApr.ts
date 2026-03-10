@@ -23,15 +23,15 @@ interface PoolReserveVolumeResponse {
 
 export const useLPApr = (pair?: Pair) => {
   const { data: poolData } = useSWRImmutable(
-    pair && pair.chainId === ChainId.POPCHAIN ? ['LP7dApr', pair.liquidityToken.address] : null,
+    pair && pair.chainId === ChainId.FUSN ? ['LP7dApr', pair.liquidityToken.address] : null,
     async () => {
       const timestampsArray = getDeltaTimestamps()
-      const blocks = await getBlocksFromTimestamps(timestampsArray, 'desc', 1000, 'POPCHAIN')
+      const blocks = await getBlocksFromTimestamps(timestampsArray, 'desc', 1000, 'FUSN')
       const [, , block7d] = blocks ?? []
       const { error, data } = await fetchPoolVolumeAndReserveData(
         block7d.number,
         pair.liquidityToken.address.toLowerCase(),
-        'POPCHAIN',
+        'FUSN',
       )
       if (error) return null
       const current = parseFloat(data?.now[0]?.volumeUSD)
@@ -52,7 +52,7 @@ export const useLPApr = (pair?: Pair) => {
 const fetchPoolVolumeAndReserveData = async (
   block7d: number,
   poolAddress: string,
-  chainName: 'ETH' | 'BSC' | 'POPCHAIN',
+  chainName: 'ETH' | 'BSC' | 'FUSN',
 ) => {
   try {
     const query = gql`
@@ -71,8 +71,7 @@ const fetchPoolVolumeAndReserveData = async (
 }
 const POOL_AT_BLOCK = (chainName: MultiChainName, block: number | null, pool: string) => {
   const blockString = block ? `block: {number: ${block}}` : ``
-  // PopChain 使用 reserveUSD 字段，其他链使用 trackedReserve 字段
-  const orderByField = chainName === 'POPCHAIN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
+  const orderByField = chainName === 'FUSN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
   
   return `pairs(
     where: { id: "${pool}" }

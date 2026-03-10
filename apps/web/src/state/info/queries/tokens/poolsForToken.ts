@@ -8,11 +8,9 @@ import { MultiChainName, multiChainQueryMainToken, getMultiChainQueryEndPointWit
 const POOLS_FOR_TOKEN = (chainName: MultiChainName) => {
   const transactionGT = chainName === 'ETH' ? 1 : 100
   
-  // PopChain 使用 Uniswap V2 schema，不支持 trackedReservePOP，使用 reserveUSD
-  const orderByField = chainName === 'POPCHAIN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
+  const orderByField = chainName === 'FUSN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
   
-  // PopChain 不支持 totalTransactions 字段，移除该过滤条件
-  const whereCondition = chainName === 'POPCHAIN' 
+  const whereCondition = chainName === 'FUSN'
     ? (token: string, blacklist: string) => `{ ${token}: $address, ${blacklist}_not_in: $blacklist }`
     : (token: string, blacklist: string) => `{ totalTransactions_gt: ${transactionGT}, ${token}: $address, ${blacklist}_not_in: $blacklist }`
   

@@ -1,8 +1,8 @@
 {
-  "short_name": "PopChainSwap",
-  "name": "PopChainSwap",
-  "description": "Advanced DeFi exchange on PopChain",
-  "homepage_url": "https://popchain.ai",
+  "short_name": "FusnSwap",
+  "name": "FusnSwap",
+  "description": "Advanced DeFi exchange on FusnChain",
+  "homepage_url": "https://fusn.network",
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#1FC7D4",

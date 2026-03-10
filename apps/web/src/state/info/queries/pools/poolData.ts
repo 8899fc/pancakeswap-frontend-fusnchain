@@ -58,8 +58,7 @@ const POOL_AT_BLOCK = (chainName: MultiChainName, block: number | null, pools: s
   const blockString = block ? `block: {number: ${block}}` : ``
   const addressesString = `["${pools.join('","')}"]`
   
-  // PopChain 使用 Uniswap V2 schema，不支持 trackedReservePOP，使用 reserveUSD
-  const orderByField = chainName === 'POPCHAIN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
+  const orderByField = chainName === 'FUSN' ? 'reserveUSD' : `trackedReserve${multiChainQueryMainToken[chainName]}`
   
   return `pairs(
     where: { id_in: ${addressesString} }
@@ -93,7 +92,7 @@ export const fetchPoolData = async (
   block7d: number,
   block14d: number,
   poolAddresses: string[],
-  chainName: 'ETH' | 'BSC' | 'POPCHAIN',
+  chainName: 'ETH' | 'BSC' | 'FUSN',
 ) => {
   try {
     const query = gql`
@@ -261,7 +260,7 @@ export const fetchAllPoolDataWithAddress = async (
     block7d.number,
     block14d.number,
     poolAddresses,
-    chainName as 'ETH' | 'BSC',
+    chainName as 'ETH' | 'BSC' | 'FUSN',
   )
 
   const formattedPoolData = parsePoolData(data?.now)

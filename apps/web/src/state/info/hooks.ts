@@ -226,21 +226,19 @@ export const useGetChainName = (): MultiChainName => {
       if (urlChainId === '1') {
         return 'ETH'
       }
-      if (urlChainId === '725700' || urlChainId === '7257') {
-        return 'POPCHAIN' // PopChain 主网和测试网都使用 'POPCHAIN'
+      if (urlChainId === '8379') {
+        return 'FUSN'
       }
-      // 默认使用 PopChain
-      return 'POPCHAIN'
+      return 'FUSN'
     }
     
     if (chainId === '1') {
       return 'ETH'
     }
-    if (chainId === '725700' || chainId === '7257') {
-      return 'POPCHAIN' // PopChain 主网和测试网都使用 'POPCHAIN'
+    if (chainId === '8379') {
+      return 'FUSN'
     }
-    // 默认使用 PopChain
-    return 'POPCHAIN'
+    return 'FUSN'
   }, [router.query]) // 依赖整个 query 对象
 }
 

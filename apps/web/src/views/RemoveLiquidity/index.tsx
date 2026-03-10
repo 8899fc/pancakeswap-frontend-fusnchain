@@ -378,8 +378,7 @@ export default function RemoveLiquidity({ currencyA, currencyB, currencyIdA, cur
       throw new Error('could not wrap')
     }
 
-    // Check if this is PopChain (uses Uniswap V2 standard Router, not PancakeSwap extended Router)
-    const isPopChain = chainId === ChainId.POPCHAIN || chainId === ChainId.POPCHAIN_TESTNET
+    const isFusn = chainId === ChainId.FUSN || chainId === ChainId.FUSN_TESTNET
     
     let methodNames: string[]
     let args: Array<string | string[] | number | boolean>
@@ -387,8 +386,7 @@ export default function RemoveLiquidity({ currencyA, currencyB, currencyIdA, cur
     if (approval === ApprovalState.APPROVED) {
       // removeLiquidityETH
       if (oneCurrencyIsNative) {
-        // PopChain uses standard Uniswap Router, which doesn't support SupportingFeeOnTransferTokens functions
-        if (isPopChain) {
+        if (isFusn) {
           methodNames = ['removeLiquidityETH']
         } else {
           methodNames = ['removeLiquidityETH', 'removeLiquidityETHSupportingFeeOnTransferTokens']
@@ -420,8 +418,7 @@ export default function RemoveLiquidity({ currencyA, currencyB, currencyIdA, cur
     else if (signatureData !== null) {
       // removeLiquidityETHWithPermit
       if (oneCurrencyIsNative) {
-        // PopChain uses standard Uniswap Router, which doesn't support SupportingFeeOnTransferTokens functions
-        if (isPopChain) {
+        if (isFusn) {
           methodNames = ['removeLiquidityETHWithPermit']
         } else {
           methodNames = ['removeLiquidityETHWithPermit', 'removeLiquidityETHWithPermitSupportingFeeOnTransferTokens']
@@ -482,8 +479,7 @@ export default function RemoveLiquidity({ currencyA, currencyB, currencyIdA, cur
       setSignatureData(null) // Clear signature data
       // Retry with approve version
       if (oneCurrencyIsNative) {
-        // PopChain uses standard Uniswap Router, only use removeLiquidityETH
-        if (isPopChain) {
+        if (isFusn) {
           methodNames = ['removeLiquidityETH']
         } else {
           methodNames = ['removeLiquidityETH', 'removeLiquidityETHSupportingFeeOnTransferTokens']

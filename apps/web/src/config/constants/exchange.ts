@@ -1,6 +1,6 @@
 import { ChainId, JSBI, Percent, Token, WNATIVE } from '@pancakeswap/sdk'
 import { BigNumber } from '@ethersproject/bignumber'
-import { bscTokens, USDC, USDT, WBTC_ETH, popchainTokens, popchainMainnetTokens } from '@pancakeswap/tokens'
+import { bscTokens, USDC, USDT, WBTC_ETH, fusnTestnetTokens, fusnMainnetTokens } from '@pancakeswap/tokens'
 import { ChainMap, ChainTokenList } from './types'
 
 export const ROUTER_ADDRESS: ChainMap<string> = {
@@ -9,8 +9,8 @@ export const ROUTER_ADDRESS: ChainMap<string> = {
   [ChainId.GOERLI]: '0xEfF92A263d31888d860bD50809A8D171709b7b1c',
   [ChainId.BSC]: '0x10ED43C718714eb63d5aA57B78B54704E256024E',
   [ChainId.BSC_TESTNET]: '0xD99D1c33F9fC3444f8101754aBC46c52416550D1',
-  [ChainId.POPCHAIN]: '0x39b21a8B558f991295e3FF409DF9B68688fEF4DC', // PopChain 主网 Router
-  [ChainId.POPCHAIN_TESTNET]: '0xC138203E3a729342C866c54Bb70A0E852896eE44',
+  [ChainId.FUSN]: '0x1510747e1A2231f5B0b33804661A2d2602289CF1',
+  [ChainId.FUSN_TESTNET]: '0xC138203E3a729342C866c54Bb70A0E852896eE44',
 }
 
 // used to construct intermediary pairs for trading
@@ -28,8 +28,8 @@ export const BASES_TO_CHECK_TRADES_AGAINST: ChainTokenList = {
     bscTokens.usdc,
   ],
   [ChainId.BSC_TESTNET]: [bscTokens.wbnb, bscTokens.cake, bscTokens.busd],
-  [ChainId.POPCHAIN]: [popchainMainnetTokens.wpop, popchainMainnetTokens.usdt, popchainMainnetTokens.usdc, popchainMainnetTokens.luma, popchainMainnetTokens.pf], // PopChain 主网交易基础代币
-  [ChainId.POPCHAIN_TESTNET]: [popchainTokens.wpop, popchainTokens.usdt],
+  [ChainId.FUSN]: [fusnMainnetTokens.wfusn],
+  [ChainId.FUSN_TESTNET]: [fusnTestnetTokens.wfusn, fusnTestnetTokens.usdt],
 }
 
 /**
@@ -59,8 +59,8 @@ export const SUGGESTED_BASES: ChainTokenList = {
   [ChainId.GOERLI]: [USDC[ChainId.GOERLI], WNATIVE[ChainId.GOERLI], USDT[ChainId.GOERLI]],
   [ChainId.BSC]: [bscTokens.busd, bscTokens.cake, bscTokens.btcb],
   [ChainId.BSC_TESTNET]: [bscTokens.wbnb, bscTokens.cake, bscTokens.busd],
-  [ChainId.POPCHAIN]: [popchainMainnetTokens.wpop, popchainMainnetTokens.usdt, popchainMainnetTokens.usdc, popchainMainnetTokens.luma, popchainMainnetTokens.pf], // PopChain 主网常用代币
-  [ChainId.POPCHAIN_TESTNET]: [popchainTokens.wpop, popchainTokens.usdt],
+  [ChainId.FUSN]: [fusnMainnetTokens.wfusn],
+  [ChainId.FUSN_TESTNET]: [fusnTestnetTokens.wfusn, fusnTestnetTokens.usdt],
 }
 
 // used to construct the list of all pairs we consider by default in the frontend
@@ -70,8 +70,8 @@ export const BASES_TO_TRACK_LIQUIDITY_FOR: ChainTokenList = {
   [ChainId.GOERLI]: [USDC[ChainId.GOERLI], WNATIVE[ChainId.GOERLI], USDT[ChainId.GOERLI]],
   [ChainId.BSC]: [bscTokens.wbnb, bscTokens.dai, bscTokens.busd, bscTokens.usdt, bscTokens.cake],
   [ChainId.BSC_TESTNET]: [bscTokens.wbnb, bscTokens.cake, bscTokens.busd],
-  [ChainId.POPCHAIN]: [popchainMainnetTokens.wpop, popchainMainnetTokens.usdt, popchainMainnetTokens.usdc, popchainMainnetTokens.luma, popchainMainnetTokens.pf], // PopChain 主网流动性跟踪
-  [ChainId.POPCHAIN_TESTNET]: [popchainTokens.wpop, popchainTokens.usdt],
+  [ChainId.FUSN]: [fusnMainnetTokens.wfusn],
+  [ChainId.FUSN_TESTNET]: [fusnTestnetTokens.wfusn, fusnTestnetTokens.usdt],
 }
 
 export const PINNED_PAIRS: { readonly [chainId in ChainId]?: [Token, Token][] } = {
@@ -85,15 +85,9 @@ export const PINNED_PAIRS: { readonly [chainId in ChainId]?: [Token, Token][] } 
     [bscTokens.busd, bscTokens.usdt],
     [bscTokens.dai, bscTokens.usdt],
   ],
-  [ChainId.POPCHAIN]: [
-    [popchainMainnetTokens.wpop, popchainMainnetTokens.usdt], // WPOP/USDT 主要交易对（默认）
-    [popchainMainnetTokens.wpop, popchainMainnetTokens.usdc], // WPOP/USDC 交易对
-    [popchainMainnetTokens.usdt, popchainMainnetTokens.usdc], // USDT/USDC 稳定币交易对
-    [popchainMainnetTokens.wpop, popchainMainnetTokens.luma], // WPOP/LUMA 交易对
-    [popchainMainnetTokens.usdt, popchainMainnetTokens.luma], // USDT/LUMA 交易对
-  ],
-  [ChainId.POPCHAIN_TESTNET]: [
-    [popchainTokens.wpop, popchainTokens.usdt], // 测试网 WPOP/USDT 交易对
+  [ChainId.FUSN]: [],
+  [ChainId.FUSN_TESTNET]: [
+    [fusnTestnetTokens.wfusn, fusnTestnetTokens.usdt],
   ],
 }
 

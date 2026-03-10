@@ -27,8 +27,7 @@ const fetchTopPools = async (chainName: MultiChainName, timestamp24hAgo: number)
       case 'BSC':
         whereCondition = `where: { dailyTxns_gt: 300, token0_not_in: $blacklist, token1_not_in: $blacklist, date_gt: ${timestamp24hAgo} }`
         break
-      case 'POPCHAIN':
-        // PopChain 可能没有足够的数据，使用更宽松的阈值，且不使用黑名单过滤
+      case 'FUSN':
         whereCondition = `where: { dailyVolumeUSD_gte: 0 }`
         break
       default:
@@ -48,7 +47,7 @@ const fetchTopPools = async (chainName: MultiChainName, timestamp24hAgo: number)
         }
       }
     `
-    const variables = chainName === 'POPCHAIN' ? {} : { blacklist: multiChainTokenBlackList[chainName] }
+    const variables = chainName === 'FUSN' ? {} : { blacklist: multiChainTokenBlackList[chainName] }
     const data = await getMultiChainQueryEndPointWithStableSwap(chainName).request<TopPoolsResponse>(query, variables)
     // pairDayDatas id has compound id "0xPOOLADDRESS-NUMBERS", extracting pool address with .split('-')
     const poolAddresses = data.pairDayDatas.map((p) => p.id.split('-')[0])

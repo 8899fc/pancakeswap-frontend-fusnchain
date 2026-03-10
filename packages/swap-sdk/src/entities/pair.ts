@@ -27,10 +27,10 @@ const composeKey = (token0: ERC20Token, token1: ERC20Token) => `${token0.chainId
 
 /**
  * Get LP token name based on chain ID
- * PopChain uses "LP Token", other chains may use "Pancake LPs"
+ * FUSN uses "LP Token", other chains may use "Pancake LPs"
  */
 function getLPTokenName(chainId: number): string {
-  if (chainId === ChainId.POPCHAIN || chainId === ChainId.POPCHAIN_TESTNET) {
+  if (chainId === ChainId.FUSN || chainId === ChainId.FUSN_TESTNET) {
     return 'LP Token'
   }
   // Keep "Pancake LPs" for backward compatibility with BSC and other chains

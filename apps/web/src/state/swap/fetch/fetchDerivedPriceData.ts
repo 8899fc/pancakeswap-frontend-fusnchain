@@ -96,12 +96,12 @@ const fetchDerivedPriceData = async (
   }
 
   try {
-    const blocks = await getBlocksFromTimestamps(timestamps, 'asc', 500, 'POPCHAIN')
+    const blocks = await getBlocksFromTimestamps(timestamps, 'asc', 500, 'FUSN')
     if (!blocks || blocks.length === 0) {
       console.error('Error fetching blocks for timestamps', timestamps)
       return null
     }
-    // PopChain 不需要 pop 最后一个区块，因为使用 RPC 数据
+    // FUSN 不需要 pop 最后一个区块，因为使用 RPC 数据
     const [token0DerivedBnb, token1DerivedBnb] = await Promise.all([
       getTokenDerivedBnbPrices(token0Address, blocks),
       getTokenDerivedBnbPrices(token1Address, blocks),

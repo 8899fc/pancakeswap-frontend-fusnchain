@@ -10,8 +10,7 @@ import { MultiChainName, multiChainQueryEndPoint, multiChainQueryMainToken } fro
 const getPriceSubqueries = (chainName: MultiChainName, tokenAddress: string, blocks: any) =>
   blocks.map(
     (block: any) => {
-      // PopChain 使用 Uniswap V2 schema，只有 derivedETH 字段，沒有 derivedPOP 和 popPrice
-      if (chainName === 'POPCHAIN') {
+      if (chainName === 'FUSN') {
         return `
           t${block.timestamp}:token(id:"${tokenAddress}", block: { number: ${block.number} }) {
             derivedETH
@@ -95,13 +94,12 @@ const fetchTokenPriceData = async (
 
     const mainToken = multiChainQueryMainToken[chainName]
 
-    // Get Token prices in main token (BNB/ETH/POP)
+    // Get token prices in main token
     Object.keys(prices).forEach((priceKey) => {
       const timestamp = priceKey.split('t')[1]
       // if its main token price e.g. `b123` split('t')[1] will be undefined and skip main token price entry
       if (timestamp) {
-        // PopChain 使用 derivedETH，其他鏈使用 derived${mainToken}
-        const derivedField = chainName === 'POPCHAIN' ? 'derivedETH' : `derived${mainToken}`
+        const derivedField = chainName === 'FUSN' ? 'derivedETH' : `derived${mainToken}`
         tokenPrices.push({
           timestamp,
           derivedMainToken: prices[priceKey]?.[derivedField]
@@ -122,8 +120,7 @@ const fetchTokenPriceData = async (
         const tokenPriceIndex = tokenPrices.findIndex((tokenPrice) => tokenPrice.timestamp === timestamp)
         if (tokenPriceIndex >= 0) {
           const { derivedMainToken } = tokenPrices[tokenPriceIndex]
-          // PopChain 使用 ethPrice，其他鏈使用 ${mainToken.toLowerCase()}Price
-          const priceField = chainName === 'POPCHAIN' ? 'ethPrice' : `${mainToken.toLowerCase()}Price`
+          const priceField = chainName === 'FUSN' ? 'ethPrice' : `${mainToken.toLowerCase()}Price`
           tokenPrices[tokenPriceIndex].priceUSD =
             parseFloat(prices[priceKey]?.[priceField] ?? 0) * derivedMainToken
         }

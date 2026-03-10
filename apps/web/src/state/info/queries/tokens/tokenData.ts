@@ -49,8 +49,7 @@ const TOKEN_AT_BLOCK = (chainName: MultiChainName, block: number | undefined, to
   const addressesString = `["${tokens.join('","')}"]`
   const blockString = block ? `block: {number: ${block}}` : ``
   
-  // PopChain 使用 Uniswap V2 schema，只有 derivedETH 字段
-  if (chainName === 'POPCHAIN') {
+  if (chainName === 'FUSN') {
     return `tokens(
         where: {id_in: ${addressesString}}
         ${blockString}
@@ -119,15 +118,14 @@ const parseTokenData = (tokens?: TokenFields[], chainName?: MultiChainName) => {
   return tokens.reduce((accum: { [address: string]: FormattedTokenFields }, tokenData) => {
     const { derivedBNB, derivedUSD, tradeVolumeUSD, totalTransactions, totalLiquidity, derivedETH } = tokenData
     
-    // PopChain 只有 derivedETH，没有 derivedUSD 和 totalTransactions
-    if (chainName === 'POPCHAIN') {
+    if (chainName === 'FUSN') {
       accum[tokenData.id.toLowerCase()] = {
         ...tokenData,
-        derivedBNB: 0, // PopChain 没有 BNB
+        derivedBNB: 0,
         derivedETH: derivedETH ? parseFloat(derivedETH) : 0,
-        derivedUSD: 0, // PopChain 没有直接的 USD 价格
+        derivedUSD: 0,
         tradeVolumeUSD: parseFloat(tradeVolumeUSD || '0'),
-        totalTransactions: 0, // PopChain 没有这个字段
+        totalTransactions: 0,
         totalLiquidity: parseFloat(totalLiquidity || '0'),
       }
     } else {

@@ -21,8 +21,7 @@ interface TopTokensResponse {
  * Note: dailyTxns_gt: 300 is there to prevent fetching incorrectly priced tokens with high dailyVolumeUSD
  */
 const fetchTopTokens = async (chainName: MultiChainName, timestamp24hAgo: number): Promise<string[]> => {
-  // PopChain 的 subgraph 可能没有足够的 tokenDayDatas，直接查询 tokens
-  if (chainName === 'POPCHAIN') {
+  if (chainName === 'FUSN') {
     try {
       const query = gql`
         query topTokens {
@@ -38,8 +37,8 @@ const fetchTopTokens = async (chainName: MultiChainName, timestamp24hAgo: number
       const data = await getMultiChainQueryEndPointWithStableSwap(chainName).request<{ tokens: { id: string }[] }>(query)
       return data.tokens.map((t) => t.id)
     } catch (error) {
-      console.warn('fetchTopTokens for PopChain', { chainName, timestamp24hAgo })
-      console.error('Failed to fetch top tokens for PopChain', error)
+      console.warn('fetchTopTokens for FUSN', { chainName, timestamp24hAgo })
+      console.error('Failed to fetch top tokens for FUSN', error)
       return []
     }
   }

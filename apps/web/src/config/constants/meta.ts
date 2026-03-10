@@ -3,9 +3,9 @@ import { ContextApi } from '@pancakeswap/localization'
 import { PageMeta } from './types'
 
 export const DEFAULT_META: PageMeta = {
-  title: 'PopChainSwap',
+  title: 'FusnSwap',
   description:
-    'The most popular AMM on PopChain! Earn tokens through yield farming and liquidity provision. Advanced DeFi exchange with secure trading, liquidity pools, and more features on a platform you can trust.',
+    'The most popular AMM on FusnChain! Earn tokens through yield farming and liquidity provision. Advanced DeFi exchange with secure trading, liquidity pools, and more features on a platform you can trust.',
   image: 'https://luma-img.oss-cn-hongkong.aliyuncs.com/hero.jpg',
 }
 
@@ -36,16 +36,16 @@ const getPathList = (t: ContextApi['t']): PathList => {
       '/voting': { basePath: true, title: t('Voting') },
       '/voting/proposal': { title: t('Proposals') },
       '/voting/proposal/create': { title: t('Make a Proposal') },
-      '/info': { title: t('Overview'), description: 'View statistics for PopChainSwap exchanges.' },
-      '/info/pairs': { title: t('Pairs'), description: 'View statistics for PopChainSwap exchanges.' },
-      '/info/tokens': { title: t('Tokens'), description: 'View statistics for PopChainSwap exchanges.' },
+      '/info': { title: t('Overview'), description: 'View statistics for FusnSwap exchanges.' },
+      '/info/pairs': { title: t('Pairs'), description: 'View statistics for FusnSwap exchanges.' },
+      '/info/tokens': { title: t('Tokens'), description: 'View statistics for FusnSwap exchanges.' },
       '/nfts/collections': { basePath: true, title: t('Collections') },
       '/nfts/activity': { title: t('Activity') },
       '/profile': { basePath: true, title: t('Profile') },
       '/pancake-squad': { basePath: true, title: t('Pancake Squad') },
       // '/pottery': { basePath: true, title: t('Pottery') }, // 禁用 Pottery 功能
     },
-    defaultTitleSuffix: t('PopChainSwap'),
+    defaultTitleSuffix: t('FusnSwap'),
   }
 }
 

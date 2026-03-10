@@ -20,13 +20,10 @@ const blocksQueryConstructor = (subqueries: string[]) => {
   }`
 }
 
-// PopChain RPC provider for block queries
-// const popchainProvider = new JsonRpcProvider('https://rpc.popchain.ai') // 暂时未使用
-
-// 获取 PopChain subgraph 的最大索引区块号
-const getPopchainMaxIndexedBlock = async (): Promise<number> => {
+// 获取 FUSN subgraph 的最大索引区块号
+const getFusnMaxIndexedBlock = async (): Promise<number> => {
   try {
-    const response = await fetch('https://subgraph.popchain.ai/subgraphs/name/popchain-v2-swap', {
+    const response = await fetch('https://subgraph.fush.network/subgraphs/name/fusnswap/exchange-v2/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: '{ _meta { block { number } } }' })
@@ -34,16 +31,16 @@ const getPopchainMaxIndexedBlock = async (): Promise<number> => {
     const data = await response.json()
     return data.data?._meta?.block?.number || 140
   } catch (error) {
-    console.warn('Failed to get PopChain subgraph max block, using fallback:', error)
+    console.warn('Failed to get FUSN subgraph max block, using fallback:', error)
     return 140 // 安全的后备值
   }
 }
 
-// 通过 RPC 获取 PopChain 的区块信息
-const getPopchainBlocksFromTimestamps = async (timestamps: number[]): Promise<Block[]> => {
+// 通过 RPC 获取 FUSN 的区块信息
+const getFusnBlocksFromTimestamps = async (timestamps: number[]): Promise<Block[]> => {
   try {
     // 动态获取 subgraph 的最大索引区块号
-    const maxIndexedBlock = await getPopchainMaxIndexedBlock()
+    const maxIndexedBlock = await getFusnMaxIndexedBlock()
     
     // 为了避免查询超出索引范围的区块，我们使用简化的逻辑
     // 对于历史时间戳，返回递减的区块号
@@ -64,7 +61,7 @@ const getPopchainBlocksFromTimestamps = async (timestamps: number[]): Promise<Bl
     
     return orderBy(blocks, (block) => block.number, 'desc')
   } catch (error) {
-    console.error('Failed to fetch PopChain blocks via RPC:', error)
+    console.error('Failed to fetch FUSN blocks via RPC:', error)
     // 如果出错，返回安全的区块号
     const fallbackBlocks = timestamps.map((timestamp, index) => ({
       timestamp: timestamp.toString(),
@@ -94,9 +91,9 @@ export const getBlocksFromTimestamps = async (
     return []
   }
 
-  // PopChain 的 subgraph 不支持 blocks 查询，使用 RPC 方式获取
-  if (chainName === 'POPCHAIN') {
-    return getPopchainBlocksFromTimestamps(timestamps)
+  // FUSN 的 subgraph 不支持 blocks 查询，使用 RPC 方式获取
+  if (chainName === 'FUSN') {
+    return getFusnBlocksFromTimestamps(timestamps)
   }
   
   // 检查是否支持区块查询
@@ -107,16 +104,16 @@ export const getBlocksFromTimestamps = async (
   
   const endpoint = multiChainBlocksClient[chainName]
 
-  // 对于 PopChain，不应该到达这里，但如果到达了，直接使用 RPC 方式避免 CORS 错误
+  // 对于 FUSN，不应该到达这里，但如果到达了，直接使用 RPC 方式避免 CORS 错误
   if (endpoint.includes('8.218.219.213')) {
-    console.warn('PopChain should use RPC fallback, not GraphQL blocks query')
-    return getPopchainBlocksFromTimestamps(timestamps)
+    console.warn('FUSN should use RPC fallback, not GraphQL blocks query')
+    return getFusnBlocksFromTimestamps(timestamps)
   }
 
-  // 最后的安全检查：如果端点是 BSC blocks 但当前 URL 包含 PopChain，强制使用 PopChain 方案
-  if (endpoint.includes('pancakeswap/blocks') && window.location.href.includes('chainId=7257')) {
-    console.warn('CRITICAL: Detected BSC blocks endpoint for PopChain URL, using PopChain fallback')
-    return getPopchainBlocksFromTimestamps(timestamps)
+  // 最后的安全检查：如果端点是 BSC blocks 但当前 URL 包含 FUSN，强制使用 FUSN 方案
+  if (endpoint.includes('pancakeswap/blocks') && window.location.href.includes('chainId=8379')) {
+    console.warn('CRITICAL: Detected BSC blocks endpoint for FUSN URL, using FUSN fallback')
+    return getFusnBlocksFromTimestamps(timestamps)
   }
 
   const fetchedData: any = await multiQuery(

@@ -9,7 +9,7 @@ export const BUYBACK_FEE = 0.000575
 
 export const PCS_V2_START = 1619136000 // April 23, 2021, 12:00:00 AM
 export const PCS_ETH_START = 1664130827 // Sep 23, 2022, 02:33:47 AM
-export const PCS_POPCHAIN_START = 1640995200 // Jan 1, 2022, 00:00:00 AM UTC - PopChain 开始时间
+export const PCS_FUSN_START = 1640995200 // Jan 1, 2022, 00:00:00 AM UTC
 export const ONE_DAY_UNIX = 86400 // 24h * 60m * 60s
 export const ONE_HOUR_SECONDS = 3600
 

@@ -8,7 +8,7 @@ export default function useNativeCurrency(): NativeCurrency {
     try {
       return Native.onChain(chainId)
     } catch (e) {
-      return Native.onChain(ChainId.POPCHAIN) // 改为 PopChain 主网
+      return Native.onChain(ChainId.FUSN)
     }
   }, [chainId])
 }

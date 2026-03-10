@@ -115,23 +115,23 @@ export const bscTest: Chain = {
   testnet: true,
 }
 
-export const popchain: Chain = {
+export const fusnTestnet: Chain = {
   id: 725700,
-  name: 'PopChain Testnet',
-  network: 'popchain-testnet',
+  name: 'FusnChain Testnet',
+  network: 'fusn-testnet',
   rpcUrls: {
-    default: 'https://testnet.popchain.ai',
-    public: 'https://testnet.popchain.ai',
+    default: 'https://testnet.fusn.network',
+    public: 'https://testnet.fusn.network',
   },
   nativeCurrency: {
-    name: 'PopChain Token',
-    symbol: 'POP',
+    name: 'FusnChain Token',
+    symbol: 'FUSN',
     decimals: 18,
   },
   blockExplorers: {
     default: {
-      name: 'PopScan Testnet',
-      url: 'https://testnetpop.cloud.blockscout.com',
+      name: 'FusnScan Testnet',
+      url: 'https://testnet.scan.fusn.network',
     },
   },
   multicall: {
@@ -141,27 +141,27 @@ export const popchain: Chain = {
   testnet: true,
 }
 
-export const popchainMainnet: Chain = {
-  id: 7257,
-  name: 'PopChain',
-  network: 'popchain',
+export const fusnMainnet: Chain = {
+  id: 8379,
+  name: 'FusnChain',
+  network: 'fusn',
   rpcUrls: {
-    default: 'https://rpc.popchain.ai',
-    public: 'https://rpc.popchain.ai',
+    default: 'https://rpc.fusn.network',
+    public: 'https://rpc.fusn.network',
   },
   nativeCurrency: {
-    name: 'PopChain Token',
-    symbol: 'POP',
+    name: 'Fusn',
+    symbol: 'FUSN',
     decimals: 18,
   },
   blockExplorers: {
     default: {
-      name: 'PopScan',
-      url: 'https://scan.popchain.ai',
+      name: 'FusnScan',
+      url: 'https://scan.fusn.network',
     },
   },
   multicall: {
-    address: '0xa1a1D2Ab028A84DBDdB614B5ec9c1A1905538ACe', // PopChain 主网 Multicall2
+    address: '0x672e0035036f34c6D7615225f02C2AcF93A53c96',
     blockCreated: 1,
   },
 }

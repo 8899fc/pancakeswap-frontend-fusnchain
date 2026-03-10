@@ -6,6 +6,7 @@ import { ChainId } from '@pancakeswap/sdk'
 
 export interface Props {
   color?: string
+  fusnPriceUsd?: number
   popPriceUsd?: number
   showSkeleton?: boolean
 }
@@ -38,35 +39,36 @@ const PopLogo = styled.div`
 `
 
 const PopPrice: React.FC<React.PropsWithChildren<Props>> = ({
+  fusnPriceUsd,
   popPriceUsd,
   color = 'textSubtle',
   showSkeleton = true,
 }) => {
   const { chainId } = useActiveChainId()
   
-  // 根据当前网络选择正确的 WPOP 地址
-  const wpopAddress = useMemo(() => {
-    if (chainId === ChainId.POPCHAIN) {
-      return '0x11c44AED3d69152486D92B3161696FcF38F84dB8' // 主网 WPOP 地址
+  const wfusnAddress = useMemo(() => {
+    if (chainId === ChainId.FUSN) {
+      return '0x39Da1EdC75798EAB229B7D92593E0a6684645A70'
     }
-    if (chainId === ChainId.POPCHAIN_TESTNET) {
-      return '0xd04c65bF21ef6609663Cc2B1B9F5E4c1bd22C428' // 测试网 WPOP 地址
+    if (chainId === ChainId.FUSN_TESTNET) {
+      return '0xd04c65bF21ef6609663Cc2B1B9F5E4c1bd22C428'
     }
     return ''
   }, [chainId])
   
-  // 只在 PopChain 上显示 POP 价格
-  if (chainId !== ChainId.POPCHAIN && chainId !== ChainId.POPCHAIN_TESTNET) {
+  if (chainId !== ChainId.FUSN && chainId !== ChainId.FUSN_TESTNET) {
     return null
   }
 
-  return popPriceUsd && popPriceUsd > 0 ? (
+  const price = fusnPriceUsd ?? popPriceUsd
+
+  return price && price > 0 ? (
     <PriceLink
-      href={`/swap?outputCurrency=${wpopAddress}`}
+      href={`/swap?outputCurrency=${wfusnAddress}`}
       target="_blank"
     >
       <PopLogo>P</PopLogo>
-      <Text color={color} bold>{`$${popPriceUsd.toFixed(4)}`}</Text>
+      <Text color={color} bold>{`$${price.toFixed(4)}`}</Text>
     </PriceLink>
   ) : showSkeleton ? (
     <Skeleton width={80} height={24} />
