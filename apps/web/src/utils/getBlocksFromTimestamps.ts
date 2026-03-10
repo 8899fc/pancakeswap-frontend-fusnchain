@@ -23,7 +23,7 @@ const blocksQueryConstructor = (subqueries: string[]) => {
 // 获取 FUSN subgraph 的最大索引区块号
 const getFusnMaxIndexedBlock = async (): Promise<number> => {
   try {
-    const response = await fetch('https://subgraph.fush.network/subgraphs/name/fusnswap/exchange-v2/', {
+    const response = await fetch('https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2/graphql', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: '{ _meta { block { number } } }' })
