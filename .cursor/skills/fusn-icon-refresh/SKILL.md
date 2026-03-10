@@ -1,6 +1,6 @@
 ---
 name: fusn-icon-refresh
-description: Updates FUSN branding assets and token icons in the frontend, including header logos, WFUSN icon sources, and cache-busting for immutable static assets. Use when the user asks to replace logo/icon images or when image changes do not appear due to browser caching.
+description: Updates FUSN branding assets and token icons in the frontend, including header logos, header price icon, WFUSN icon sources, and cache-busting for immutable static assets. Use when the user asks to replace logo/icon images or when image changes do not appear due to browser caching.
 ---
 
 # FUSN Icon Refresh
@@ -9,6 +9,7 @@ description: Updates FUSN branding assets and token icons in the frontend, inclu
 
 Apply a consistent workflow for replacing visual assets in this repo:
 - Header logos in `apps/web/public`
+- Header price icon in menu price widget
 - Token icons used in SelectToken and token rows
 - Cache-busting changes when `immutable` caching blocks updates
 
@@ -16,6 +17,7 @@ Apply a consistent workflow for replacing visual assets in this repo:
 
 1. Identify which icon type is requested:
    - Header logo
+   - Header price icon
    - Token icon (WFUSN/USDT/etc.)
    - Chain icon
    - Favicon/manifest icon
@@ -46,6 +48,21 @@ Current WFUSN token:
 
 Preferred update rule:
 - Keep `logoURI` and fallback mapping aligned to the same icon filename/base path.
+
+### Header Price Icon (Top Menu)
+
+Primary source:
+- `apps/web/src/components/PopPrice/PopPrice.tsx`
+
+Current implementation rule:
+- Price icon is rendered by `PopLogo`.
+- Prefer image source over hardcoded text badge for branding consistency.
+
+Preferred path:
+- `/images/tokens/wpop.png`
+
+If user reports old icon after replacement:
+- Append version query (e.g. `/images/tokens/wpop.png?v=2`) in the `src` attribute.
 
 ### Token Image Directory
 

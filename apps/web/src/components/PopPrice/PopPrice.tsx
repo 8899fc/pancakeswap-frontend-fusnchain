@@ -24,18 +24,12 @@ const PriceLink = styled.a`
   }
 `
 
-const PopLogo = styled.div`
+const PopLogo = styled.img`
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-right: 8px;
-  font-weight: bold;
-  font-size: 12px;
-  color: white;
+  object-fit: cover;
 `
 
 const PopPrice: React.FC<React.PropsWithChildren<Props>> = ({
@@ -67,7 +61,7 @@ const PopPrice: React.FC<React.PropsWithChildren<Props>> = ({
       href={`/swap?outputCurrency=${wfusnAddress}`}
       target="_blank"
     >
-      <PopLogo>P</PopLogo>
+      <PopLogo src="/images/tokens/wpop.png?v=2" alt="WFUSN" />
       <Text color={color} bold>{`$${price.toFixed(4)}`}</Text>
     </PriceLink>
   ) : showSkeleton ? (

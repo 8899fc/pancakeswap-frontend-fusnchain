@@ -20,32 +20,11 @@ const PANCAKE_DAY_DATAS = gql`
   }
 `
 
-const UNISWAP_DAY_DATAS = gql`
-  query overviewCharts($startTime: Int!, $skip: Int!) {
-    uniswapDayDatas(first: 1000, skip: $skip, where: { date_gt: $startTime }, orderBy: date, orderDirection: asc) {
-      date
-      dailyVolumeUSD
-      totalLiquidityUSD
-    }
-  }
-`
-
 const getOverviewChartData = async (
   chainName: MultiChainName,
   skip: number,
 ): Promise<{ data?: ChartEntry[]; error: boolean }> => {
   try {
-    if (chainName === 'FUSN') {
-      const { uniswapDayDatas } = await getMultiChainQueryEndPointWithStableSwap(
-        chainName,
-      ).request<{ uniswapDayDatas: any[] }>(UNISWAP_DAY_DATAS, {
-        startTime: multiChainStartTime[chainName],
-        skip,
-      })
-      const data = uniswapDayDatas.map(mapDayData)
-      return { data, error: false }
-    }
-    
     const { pancakeDayDatas } = await getMultiChainQueryEndPointWithStableSwap(
         chainName,
       ).request<PancakeDayDatasResponse>(PANCAKE_DAY_DATAS, {

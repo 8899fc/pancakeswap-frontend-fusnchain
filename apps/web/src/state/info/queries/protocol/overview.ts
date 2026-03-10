@@ -26,21 +26,13 @@ const getOverviewData = async (
   chainName: MultiChainName,
   block?: number,
 ): Promise<{ data?: OverviewResponse; error: boolean }> => {
-  let factoryString = checkIsStableSwap() ? `factories` : `pancakeFactories`
-  let queryFields = `
+  const factoryString = checkIsStableSwap() ? `factories` : `pancakeFactories`
+  const queryFields = `
     totalTransactions
     totalVolumeUSD
     totalLiquidityUSD
   `
-  
-  if (chainName === 'FUSN') {
-    factoryString = 'uniswapFactories'
-    queryFields = `
-      totalVolumeUSD
-      totalLiquidityUSD
-    `
-  }
-  
+
   try {
     const query = gql`query overview {
       ${factoryString}(
@@ -100,12 +92,8 @@ const useFetchProtocolData = (): ProtocolFetchState => {
       const anyError = error || error24 || error48
       
       // 根据不同链选择正确的 factory 数据
-      const getFactoryData = (responseData: OverviewResponse | undefined) => {
-        if (chainName === 'FUSN') {
-          return responseData?.uniswapFactories?.[0]
-        }
-        return responseData?.pancakeFactories?.[0] || responseData?.factories?.[0]
-      }
+      const getFactoryData = (responseData: OverviewResponse | undefined) =>
+        responseData?.pancakeFactories?.[0] || responseData?.factories?.[0]
       
       const overviewData = formatPancakeFactoryResponse(getFactoryData(data))
       const overviewData24 = formatPancakeFactoryResponse(getFactoryData(data24))
