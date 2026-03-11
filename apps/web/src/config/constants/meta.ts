@@ -6,7 +6,7 @@ export const DEFAULT_META: PageMeta = {
   title: 'FusnSwap',
   description:
     'The most popular AMM on FusnChain! Earn tokens through yield farming and liquidity provision. Advanced DeFi exchange with secure trading, liquidity pools, and more features on a platform you can trust.',
-  image: 'https://luma-img.oss-cn-hongkong.aliyuncs.com/hero.jpg',
+  image: 'https://sir9527.oss-cn-hongkong.aliyuncs.com/frame2.jpg',
 }
 
 interface PathList {
