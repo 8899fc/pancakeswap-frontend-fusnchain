@@ -60,7 +60,9 @@ const TOKEN_AT_BLOCK = (chainName: MultiChainName, block: number | undefined, to
         symbol
         name
         derivedETH
+        derivedUSD
         tradeVolumeUSD
+        totalTransactions
         totalLiquidity
       }
     `
@@ -119,13 +121,14 @@ const parseTokenData = (tokens?: TokenFields[], chainName?: MultiChainName) => {
     const { derivedBNB, derivedUSD, tradeVolumeUSD, totalTransactions, totalLiquidity, derivedETH } = tokenData
     
     if (chainName === 'FUSN') {
+      const parsedDerivedUsd = parseFloat(derivedUSD || derivedETH || '0')
       accum[tokenData.id.toLowerCase()] = {
         ...tokenData,
         derivedBNB: 0,
         derivedETH: derivedETH ? parseFloat(derivedETH) : 0,
-        derivedUSD: 0,
+        derivedUSD: parsedDerivedUsd,
         tradeVolumeUSD: parseFloat(tradeVolumeUSD || '0'),
-        totalTransactions: 0,
+        totalTransactions: parseFloat(totalTransactions || '0'),
         totalLiquidity: parseFloat(totalLiquidity || '0'),
       }
     } else {
@@ -245,6 +248,10 @@ export const fetchAllTokenDataByAddresses = async (
   blocks: Block[],
   tokenAddresses: string[],
 ) => {
+  if (!tokenAddresses?.length) {
+    return {}
+  }
+
   const [block24h, block48h, block7d, block14d] = blocks ?? []
 
   const { data } = await fetchTokenData(
@@ -315,6 +322,9 @@ export const fetchAllTokenDataByAddresses = async (
 
 export const fetchAllTokenData = async (chainName: MultiChainName, blocks: Block[]) => {
   const tokenAddresses = await fetchTokenAddresses(chainName)
+  if (!tokenAddresses?.length) {
+    return {}
+  }
   const data = await fetchAllTokenDataByAddresses(chainName, blocks, tokenAddresses)
   return data
 }

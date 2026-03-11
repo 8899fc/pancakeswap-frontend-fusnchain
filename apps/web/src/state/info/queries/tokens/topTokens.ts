@@ -27,7 +27,8 @@ const fetchTopTokens = async (chainName: MultiChainName, timestamp24hAgo: number
         query topTokens {
           tokens(
             first: 30
-            orderBy: totalLiquidity
+            where: { tradeVolumeUSD_gt: 0 }
+            orderBy: tradeVolumeUSD
             orderDirection: desc
           ) {
             id

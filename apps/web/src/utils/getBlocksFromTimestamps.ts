@@ -20,52 +20,111 @@ const blocksQueryConstructor = (subqueries: string[]) => {
   }`
 }
 
-// 获取 FUSN subgraph 的最大索引区块号
-const getFusnMaxIndexedBlock = async (): Promise<number> => {
+const FUSN_RPC_ENDPOINT = 'https://rpc.fusn.network'
+const DEFAULT_FUSN_BLOCK_TIME_SECONDS = 3
+const FUSN_BLOCK_SAMPLE_SPAN = 300
+const FUSN_SUBGRAPH_MIN_BLOCK = 9999
+
+const toHexBlock = (blockNumber: number) => `0x${blockNumber.toString(16)}`
+
+const fusnRpcRequest = async <T>(method: string, params: unknown[]): Promise<T | null> => {
   try {
-    const response = await fetch('https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2', {
+    const response = await fetch(FUSN_RPC_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: '{ _meta { block { number } } }' })
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method,
+        params,
+      }),
     })
-    const data = await response.json()
-    return data.data?._meta?.block?.number || 140
+    const payload = await response.json()
+    if (payload?.error) {
+      return null
+    }
+    return payload?.result ?? null
   } catch (error) {
-    console.warn('Failed to get FUSN subgraph max block, using fallback:', error)
-    return 140 // 安全的后备值
+    console.warn('FUSN RPC request failed', { method, error })
+    return null
   }
 }
 
-// 通过 RPC 获取 FUSN 的区块信息
+const getFusnBlock = async (blockNumber: number): Promise<{ number: number; timestamp: number } | null> => {
+  const result = await fusnRpcRequest<{ number: string; timestamp: string }>('eth_getBlockByNumber', [toHexBlock(blockNumber), false])
+  if (!result?.number || !result?.timestamp) {
+    return null
+  }
+  return {
+    number: parseInt(result.number, 16),
+    timestamp: parseInt(result.timestamp, 16),
+  }
+}
+
+const getFusnChainHead = async (): Promise<{ number: number; timestamp: number } | null> => {
+  const blockNumberHex = await fusnRpcRequest<string>('eth_blockNumber', [])
+  if (!blockNumberHex) {
+    return null
+  }
+  const blockNumber = parseInt(blockNumberHex, 16)
+  return getFusnBlock(blockNumber)
+}
+
+// 获取 FUSN subgraph 的最大索引区块号
+const getFusnMaxIndexedBlock = async (): Promise<number> => {
+  // Some providers return HTTP 400 for this _meta request in browser.
+  // Skip this probe and estimate blocks from RPC head directly.
+  return 0
+}
+
+const getFusnAverageBlockTime = async (anchorBlock: number, anchorTimestamp: number): Promise<number> => {
+  const sampleBlock = Math.max(1, anchorBlock - FUSN_BLOCK_SAMPLE_SPAN)
+  if (sampleBlock === anchorBlock) {
+    return DEFAULT_FUSN_BLOCK_TIME_SECONDS
+  }
+  const sampled = await getFusnBlock(sampleBlock)
+  if (!sampled) {
+    return DEFAULT_FUSN_BLOCK_TIME_SECONDS
+  }
+  const elapsedSeconds = Math.max(1, anchorTimestamp - sampled.timestamp)
+  const elapsedBlocks = Math.max(1, anchorBlock - sampleBlock)
+  return Math.max(1, elapsedSeconds / elapsedBlocks)
+}
+
+// 使用 RPC 估算时间戳对应的 FUSN 区块
 const getFusnBlocksFromTimestamps = async (timestamps: number[]): Promise<Block[]> => {
   try {
-    // 动态获取 subgraph 的最大索引区块号
     const maxIndexedBlock = await getFusnMaxIndexedBlock()
-    
-    // 为了避免查询超出索引范围的区块，我们使用简化的逻辑
-    // 对于历史时间戳，返回递减的区块号
-    const blocks: Block[] = []
-    
-    for (let i = 0; i < timestamps.length; i++) {
-      // 为不同的时间戳返回递减的区块号，确保不超过索引范围
-      // 当前区块用最新的，历史区块用递减的值
-      const blockNumber = i === 0 
-        ? maxIndexedBlock 
-        : Math.max(1, maxIndexedBlock - (i + 1) * 10) // 确保历史区块号不同且递减
-      
-      blocks.push({
-        timestamp: timestamps[i].toString(),
-        number: blockNumber,
-      })
+    const chainHead = await getFusnChainHead()
+
+    if (!chainHead) {
+      throw new Error('Cannot fetch FUSN chain head')
     }
-    
+
+    const anchorBlock = maxIndexedBlock > 0 ? Math.min(maxIndexedBlock, chainHead.number) : chainHead.number
+    const anchorData = anchorBlock === chainHead.number ? chainHead : await getFusnBlock(anchorBlock)
+    if (!anchorData) {
+      throw new Error('Cannot fetch FUSN anchor block')
+    }
+
+    const avgBlockTime = await getFusnAverageBlockTime(anchorData.number, anchorData.timestamp)
+
+    const blocks: Block[] = timestamps.map((timestamp) => {
+      const deltaSeconds = Math.max(0, anchorData.timestamp - timestamp)
+      const estimatedDeltaBlocks = Math.floor(deltaSeconds / avgBlockTime)
+      const blockNumber = Math.max(FUSN_SUBGRAPH_MIN_BLOCK, anchorData.number - estimatedDeltaBlocks)
+      return {
+        timestamp: timestamp.toString(),
+        number: blockNumber,
+      }
+    })
+
     return orderBy(blocks, (block) => block.number, 'desc')
   } catch (error) {
-    console.error('Failed to fetch FUSN blocks via RPC:', error)
-    // 如果出错，返回安全的区块号
+    console.error('Failed to estimate FUSN blocks from timestamps:', error)
     const fallbackBlocks = timestamps.map((timestamp, index) => ({
       timestamp: timestamp.toString(),
-      number: Math.max(1, 140 - index * 10), // 确保不超过 140
+      number: Math.max(FUSN_SUBGRAPH_MIN_BLOCK, 100000 - index * 1000),
     }))
     return fallbackBlocks
   }

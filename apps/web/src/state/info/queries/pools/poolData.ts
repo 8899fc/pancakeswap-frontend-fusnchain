@@ -151,12 +151,13 @@ const usePoolDatas = (poolAddresses: string[]): PoolDatas => {
 
   useEffect(() => {
     const fetch = async () => {
+      const normalizedPoolAddresses = Array.from(new Set(poolAddresses.map((address) => address.toLowerCase())))
       const { error, data } = await fetchPoolData(
         block24h.number,
         block48h.number,
         block7d.number,
         block14d.number,
-        poolAddresses,
+        normalizedPoolAddresses,
         chainName,
       )
       if (error) {
@@ -169,7 +170,7 @@ const usePoolDatas = (poolAddresses: string[]): PoolDatas => {
         const formattedPoolData14d = parsePoolData(data?.twoWeeksAgo)
 
         // Calculate data and format
-        const formatted = poolAddresses.reduce((accum: { [address: string]: PoolData }, address) => {
+        const formatted = normalizedPoolAddresses.reduce((accum: { [address: string]: PoolData }, address) => {
           // Undefined data is possible if pool is brand new and didn't exist one day ago or week ago.
           const current: FormattedPoolFields | undefined = formattedPoolData[address]
           const oneDay: FormattedPoolFields | undefined = formattedPoolData24h[address]
@@ -252,6 +253,11 @@ export const fetchAllPoolDataWithAddress = async (
   chainName: MultiChainName,
   poolAddresses: string[],
 ) => {
+  if (!poolAddresses?.length) {
+    return {}
+  }
+
+  const normalizedPoolAddresses = Array.from(new Set(poolAddresses.map((address) => address.toLowerCase())))
   const [block24h, block48h, block7d, block14d] = blocks ?? []
 
   const { data } = await fetchPoolData(
@@ -259,7 +265,7 @@ export const fetchAllPoolDataWithAddress = async (
     block48h.number,
     block7d.number,
     block14d.number,
-    poolAddresses,
+    normalizedPoolAddresses,
     chainName as 'ETH' | 'BSC' | 'FUSN',
   )
 
@@ -270,7 +276,7 @@ export const fetchAllPoolDataWithAddress = async (
   const formattedPoolData14d = parsePoolData(data?.twoWeeksAgo)
 
   // Calculate data and format
-  const formatted = poolAddresses.reduce((accum: { [address: string]: { data: PoolData } }, address) => {
+  const formatted = normalizedPoolAddresses.reduce((accum: { [address: string]: { data: PoolData } }, address) => {
     // Undefined data is possible if pool is brand new and didn't exist one day ago or week ago.
     const current: FormattedPoolFields | undefined = formattedPoolData[address]
     const oneDay: FormattedPoolFields | undefined = formattedPoolData24h[address]
@@ -338,6 +344,9 @@ export const fetchAllPoolDataWithAddress = async (
 
 export const fetchAllPoolData = async (blocks: Block[], chainName: MultiChainName) => {
   const poolAddresses = await fetchTopPoolAddresses(chainName)
+  if (!poolAddresses?.length) {
+    return {}
+  }
   const result = await fetchAllPoolDataWithAddress(blocks, chainName, poolAddresses)
   return result
 }
