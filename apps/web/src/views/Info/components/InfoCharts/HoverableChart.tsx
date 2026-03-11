@@ -1,6 +1,6 @@
 import { Box, Text, Skeleton } from '@pancakeswap/uikit'
 import { fromUnixTime } from 'date-fns'
-import { useState, useMemo, memo, useEffect } from 'react'
+import { useState, useMemo, memo } from 'react'
 import { ChartEntry, ProtocolData } from 'state/info/types'
 import { formatAmount } from 'utils/formatInfoNumbers'
 import BarChart from './BarChart'
@@ -26,17 +26,6 @@ const HoverableChart = ({
   const [hover, setHover] = useState<number | undefined>()
   const [dateHover, setDateHover] = useState<string | undefined>()
 
-  // Getting latest data to display on top of chart when not hovered
-  useEffect(() => {
-    setHover(null)
-  }, [protocolData])
-
-  useEffect(() => {
-    if (hover == null && protocolData) {
-      setHover(protocolData[valueProperty])
-    }
-  }, [protocolData, hover, valueProperty])
-
   const formattedData = useMemo(() => {
     if (chartData) {
       return chartData.map((day) => {
@@ -49,14 +38,27 @@ const HoverableChart = ({
     return []
   }, [chartData, valueProperty])
 
+  const defaultValue = useMemo(() => {
+    const protocolValue = protocolData?.[valueProperty]
+    if (typeof protocolValue === 'number') {
+      return protocolValue
+    }
+    if (formattedData.length > 0) {
+      return formattedData[formattedData.length - 1]?.value
+    }
+    return undefined
+  }, [formattedData, protocolData, valueProperty])
+
+  const displayValue = hover ?? defaultValue
+
   return (
     <Box p={['16px', '16px', '24px']}>
       <Text bold color="secondary">
         {title}
       </Text>
-      {hover > -1 ? ( // sometimes data is 0
+      {typeof displayValue === 'number' ? (
         <Text bold fontSize="24px">
-          ${formatAmount(hover)}
+          ${formatAmount(displayValue)}
         </Text>
       ) : (
         <Skeleton width="128px" height="36px" />
