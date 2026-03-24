@@ -10,7 +10,7 @@ import modWhiteLogo from './mod-white-logo.png'
 import perpetualImage from './perpetual.png'
 import perpetualMobileImage from './perpetualMobile.png'
 import Aptos from './Aptos.png'
-import AptosXFusnSwap from './AptosXFusnSwap.png'
+import AptosXFusnSwap from './AptosXPancakeSwap.png'
 
 export {
   lotteryImage,
