@@ -2,7 +2,7 @@
  * Logo configuration
  * 
  * This file controls which logo to display in the application.
- * You can switch between the default PancakeSwap SVG logos and custom image logos.
+ * You can switch between the default FusnSwap SVG logos and custom image logos.
  */
 
 // 检查环境变量，如果未设置则默认使用自定义logo

@@ -1,4 +1,4 @@
-// FUSN 专用版本 - 不使用 PancakeSwap 官方代币列表
+// FUSN 专用版本 - 不使用 FusnSwap 官方代币列表
 // const PANCAKE_EXTENDED = 'https://tokens.pancakeswap.finance/pancakeswap-extended.json'
 // const COINGECKO = 'https://tokens.pancakeswap.finance/coingecko.json'
 // const CMC = 'https://tokens.pancakeswap.finance/cmc.json'

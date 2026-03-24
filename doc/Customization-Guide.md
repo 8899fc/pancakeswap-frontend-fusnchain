@@ -1,4 +1,4 @@
-# PancakeSwap 自定义功能指南
+# FusnSwap 自定义功能指南
 
 ## FUSN 品牌与链参数覆盖（优先使用）
 
@@ -14,7 +14,7 @@
 
 > 说明：本文后续大部分是通用前端自定义能力（Logo、跳转、菜单等）；如出现旧品牌或旧链字段，请按上面 FUSN 值替换。
 
-本文档介绍PancakeSwap前端项目中的各种自定义功能，包括Logo替换、页面重定向等样式和行为定制选项。
+本文档介绍FusnSwap前端项目中的各种自定义功能，包括Logo替换、页面重定向等样式和行为定制选项。
 
 ## 目录
 
@@ -36,7 +36,7 @@
 
 ### 概述
 
-该功能允许开发者使用自定义的logo图片替换默认的PancakeSwap SVG logo，支持：
+该功能允许开发者使用自定义的logo图片替换默认的FusnSwap SVG logo，支持：
 - 🎯 完全兼容原项目结构
 - 📱 响应式设计（移动端/桌面端不同logo）
 - ⚙️ 环境变量控制
@@ -746,7 +746,7 @@ return (
 
 ### 概述
 
-项目已将浏览器标题和品牌名称从 "PancakeSwap" 更改为 "FusnSwap"，提供统一的品牌体验。包括：
+项目已将浏览器标题和品牌名称从 "FusnSwap" 更改为 "FusnSwap"，提供统一的品牌体验。包括：
 - 🏷️ 浏览器标题更新
 - 📋 Meta标签和描述更新
 - 🌐 PWA应用名称更新
@@ -806,8 +806,8 @@ defaultTitleSuffix: t('FusnSwap'),
 
 ```json
 {
-  "PancakeSwap": "FusnSwap",
-  "The PancakeSwap": "FusnSwap"
+  "FusnSwap": "FusnSwap",
+  "The FusnSwap": "FusnSwap"
 }
 ```
 
@@ -819,7 +819,7 @@ defaultTitleSuffix: t('FusnSwap'),
 - PWA应用名称：`FusnSwap`
 
 **Meta描述：**
-- 从 "PancakeSwap on BSC" 更新为 "FusnSwap on FusnChain"
+- 从 "FusnSwap on BSC" 更新为 "FusnSwap on FusnChain"
 - 强调 FusnChain 生态系统
 - 保持DeFi功能描述的准确性
 
@@ -846,7 +846,7 @@ defaultTitleSuffix: t('FusnSwap'),
 
 **关键词更新：**
 - "FusnChain" 替代 "BSC/BNB Smart Chain"
-- "FusnSwap" 替代 "PancakeSwap"
+- "FusnSwap" 替代 "FusnSwap"
 - 保持DeFi、AMM、交易等核心关键词
 
 **用户体验：**
@@ -1047,7 +1047,7 @@ const redirectPath = query ? `/your-target-page?${query}` : '/your-target-page'
 A: 这是历史架构原因：
 
 #### **问题根源**
-1. **历史设计**：PancakeSwap最初只支持BSC，后来扩展到ETH
+1. **历史设计**：FusnSwap最初只支持BSC，后来扩展到ETH
 2. **类型限制**：很多Info相关组件硬编码了`'ETH' | 'BSC'`类型
 3. **数据源差异**：不同链使用不同的subgraph数据源
 
