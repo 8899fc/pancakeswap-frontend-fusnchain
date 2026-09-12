@@ -3,7 +3,7 @@ import { ChainId } from '@pancakeswap/sdk'
 export const GRAPH_API_PROFILE = 'https://api.thegraph.com/subgraphs/name/pancakeswap/profile'
 export const GRAPH_API_PREDICTION_BNB = 'https://api.thegraph.com/subgraphs/name/pancakeswap/prediction-v2'
 
-export const GRAPH_API_FUSN = 'https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2'
+export const GRAPH_API_FUSN = process.env.NEXT_PUBLIC_FUSN_SUBGRAPH_URL || 'https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2'
 
 // Subgraph endpoints by chain ID
 export const SUBGRAPH_ENDPOINTS = {
@@ -35,8 +35,8 @@ export const BLOCKS_CLIENT_ETH = 'https://api.thegraph.com/subgraphs/name/blockl
 export const STABLESWAP_SUBGRAPH_CLIENT = 'https://api.thegraph.com/subgraphs/name/pancakeswap/exchange-stableswap'
 export const GRAPH_API_NFTMARKET = 'https://api.thegraph.com/subgraphs/name/pancakeswap/nft-market'
 export const GRAPH_HEALTH = 'https://api.thegraph.com/index-node/graphql'
-export const INFO_CLIENT_FUSN = 'https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2'
-export const INFO_CLIENT_FUSN_TESTNET = 'https://subgraph.fusn.network/subgraphs/name/fusnswap-exchange-v2'
+export const INFO_CLIENT_FUSN = GRAPH_API_FUSN
+export const INFO_CLIENT_FUSN_TESTNET = GRAPH_API_FUSN
 
 export const TC_MOBOX_SUBGRAPH = 'https://api.thegraph.com/subgraphs/name/pancakeswap/trading-competition-v3'
 export const TC_MOD_SUBGRAPH = 'https://api.thegraph.com/subgraphs/name/pancakeswap/trading-competition-v4'

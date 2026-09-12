@@ -120,8 +120,8 @@ export const fusnTestnet: Chain = {
   name: 'FusnChain Testnet',
   network: 'fusn-testnet',
   rpcUrls: {
-    default: 'https://testnet.fusn.network',
-    public: 'https://testnet.fusn.network',
+    default: process.env.NEXT_PUBLIC_FUSN_TESTNET_RPC_URL || 'https://testnet.fusn.network',
+    public: process.env.NEXT_PUBLIC_FUSN_TESTNET_RPC_URL || 'https://testnet.fusn.network',
   },
   nativeCurrency: {
     name: 'FusnChain Token',
@@ -131,7 +131,7 @@ export const fusnTestnet: Chain = {
   blockExplorers: {
     default: {
       name: 'FusnScan Testnet',
-      url: 'https://testnet.scan.fusn.network',
+      url: process.env.NEXT_PUBLIC_FUSN_TESTNET_SCAN_URL || 'https://testnet.scan.fusn.network',
     },
   },
   multicall: {
@@ -146,8 +146,8 @@ export const fusnMainnet: Chain = {
   name: 'FusnChain',
   network: 'fusn',
   rpcUrls: {
-    default: 'https://rpc.fusn.network',
-    public: 'https://rpc.fusn.network',
+    default: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.network',
+    public: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.network',
   },
   nativeCurrency: {
     name: 'Fusn',
@@ -157,7 +157,7 @@ export const fusnMainnet: Chain = {
   blockExplorers: {
     default: {
       name: 'FusnScan',
-      url: 'https://scan.fusn.network',
+      url: process.env.NEXT_PUBLIC_FUSN_SCAN_URL || 'https://scan.fusn.network',
     },
   },
   multicall: {
