@@ -146,8 +146,8 @@ export const fusnMainnet: Chain = {
   name: 'FusnChain',
   network: 'fusn',
   rpcUrls: {
-    default: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.network',
-    public: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.network',
+    default: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.info',
+    public: process.env.NEXT_PUBLIC_FUSN_RPC_URL || 'https://rpc.fusn.info',
   },
   nativeCurrency: {
     name: 'Fusn',

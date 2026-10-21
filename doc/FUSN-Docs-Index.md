@@ -6,6 +6,7 @@ This file is the current documentation entrypoint for the FUSN chain setup.
 
 - `doc/Deployment-Guide.md`
 - `doc/Customization-Guide.md`
+- `doc/LP-Token.md` (CREATE2 Pair 地址 & LP Token 机制)
 - `REMOVE_LIQUIDITY_PERMIT_CORE.md` (core mechanism reference)
 
 ## Archived Historical Docs (Legacy Era)
