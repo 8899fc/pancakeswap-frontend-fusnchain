@@ -15,10 +15,11 @@ For recent changes and updates, see the [CHANGELOG](./CHANGELOG.md).
 
 ## Documentation
 
-- [Info](doc/Info.md)
-- [Cypress tests](doc/Cypress.md)
-- [Customization Guide](doc/Customization-Guide.md) - Logo替换、页面重定向等自定义功能
-- [Deployment Guide](doc/Deployment-Guide.md) - 生产环境部署指南
+- [Documentation Index](doc/01-FUSN-Docs-Index.md) - 文档索引
+- [Info](doc/13-Info.md)
+- [Cypress tests](doc/14-Cypress.md)
+- [Customization Guide](doc/03-Customization-Guide.md) - Logo替换、页面重定向等自定义功能
+- [Deployment Guide](doc/02-Deployment-Guide.md) - 生产环境部署指南
 
 > Install dependencies using **yarn**
 

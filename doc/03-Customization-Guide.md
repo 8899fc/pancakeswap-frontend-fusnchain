@@ -1437,7 +1437,7 @@ export const languages: Record<string, Language> = {
 - `apps/web/src/pages/test-logo.tsx`
 - `apps/web/src/pages/test-redirect.tsx`
 - `apps/web/src/pages/test-theme.tsx`
-- `doc/Customization-Guide.md`
+- `doc/03-Customization-Guide.md`
 
 *修改文件：*
 - `packages/uikit/src/widgets/Menu/components/Logo.tsx`

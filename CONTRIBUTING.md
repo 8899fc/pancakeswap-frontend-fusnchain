@@ -27,7 +27,7 @@ Don't forget to setup your IDE with `eslint` and `prettier`.
 
 ## Customization Features
 
-The project includes various customization capabilities for branding and user experience. See [Customization Guide](doc/Customization-Guide.md) for detailed instructions on:
+The project includes various customization capabilities for branding and user experience. See [Customization Guide](doc/03-Customization-Guide.md) for detailed instructions on:
 
 - **Logo Customization** - Replace default logos with custom images
 - **Page Redirects** - Configure default landing pages

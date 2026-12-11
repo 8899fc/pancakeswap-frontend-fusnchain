@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Language Support Optimization - Streamlined to 7 core languages
   - Environment variable control for flexible configuration
   - Test pages for validation (`/test-logo`, `/test-redirect`, `/test-theme`)
-  - Comprehensive documentation in `doc/Customization-Guide.md`
+  - Comprehensive documentation in `doc/03-Customization-Guide.md`
 
 ### Changed
 - Enhanced Menu components to support customization features
@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Logo theme adaptation - different logos for dark/light themes
 
 ### Technical Details
-For detailed technical information, implementation guides, and troubleshooting, see [Customization Guide](doc/Customization-Guide.md).
+For detailed technical information, implementation guides, and troubleshooting, see [Customization Guide](doc/03-Customization-Guide.md).
 
 ---
 

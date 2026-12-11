@@ -101,5 +101,5 @@ yarn build && yarn start  # 生产
 
 | 文件                   | 内容          |
 | ---------------------- | ------------- |
-| `HANDOVER.md`          | 权限交接清单  |
-| `QUERY_PERMISSIONS.md` | cast 查询命令 |
+| `07-HANDOVER.md`          | 权限交接清单  |
+| `08-QUERY_PERMISSIONS.md` | cast 查询命令 |

@@ -3,7 +3,7 @@
 ## How to add a new farm
 
 - Add an entry in `packages/farms/constants/[chainId].ts`, below the farm with the pid 0
-- Insert informations, with the LP address and the correct tokens (See [Tokens](./Tokens.md))
+- Insert informations, with the LP address and the correct tokens (See [Tokens](./10-Tokens.md))
 - Run `yarn test:config` to make sure the data you set in the config match the data on chain
 
 ## Farms data
