@@ -21,6 +21,7 @@ This file is the current documentation entrypoint for the FUSN chain setup.
 - `doc/15-i18n.md` — 国际化说明
 - `doc/16-MISSING_TOKEN_IMAGES.md` — 缺失的代币图片文件
 - `doc/17-Git-Push-Config.md` — Git 推送配置规则
+- `doc/18-Swap-Aggregator-Integration.md` — 第三方 Swap 聚合对接文档
 
 ## Archived Historical Docs (Legacy Era)
 

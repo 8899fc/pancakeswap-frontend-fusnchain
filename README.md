@@ -20,6 +20,7 @@ For recent changes and updates, see the [CHANGELOG](./CHANGELOG.md).
 - [Cypress tests](doc/14-Cypress.md)
 - [Customization Guide](doc/03-Customization-Guide.md) - Logo替换、页面重定向等自定义功能
 - [Deployment Guide](doc/02-Deployment-Guide.md) - 生产环境部署指南
+- [Swap Aggregator Integration](doc/18-Swap-Aggregator-Integration.md) - 第三方 Swap 聚合对接文档
 
 > Install dependencies using **yarn**
 
